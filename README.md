@@ -9,7 +9,7 @@ The problem is fragmented observation discovery: dates, locations, sensors, clou
 ## Project status
 
 - **Public website:** https://scenerelay.vercel.app/ (production SceneRelay release).
-- **This branch:** local security integration under review; not deployed. Based on the SceneRelay production release, including the observation board, geographical search, native interactive forms, 4K decorative globe, and official licensed LaserFlow shader. Production deployment and repository revision are independently verified.
+- **This source:** reviewed Agent Customs security integration, verified locally but not deployed. The existing public production release contains the observation board, geographical search, native interactive forms, 4K decorative globe, and official licensed LaserFlow shader. The production deployment remains the earlier non-guarded release until separately updated.
 - Created independently for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The [official rules](https://cognizant-agenticweb.devpost.com/rules) govern submission; deadline 11 January 2027, 16:00 UTC (21:30 IST).
 - This is a research-oriented metadata planning prototype, not an official NASA, ESA, Cognizant or NANDA product.
 
@@ -25,7 +25,7 @@ The problem is fragmented observation discovery: dates, locations, sensors, clou
 | Independent agent collaboration | Discover QuakeShield Desk's manifest/network and call its advertised read-only environmental action via its origin-checked ActionBridge, only after separate opt-in. Peer discovery/transport is independent of commercial LLM inference. |
 | BYOK | Visitor-owned Nebius, Otari or OpenRouter credentials through the browser model settings. No server credential or shared project key. |
 
-## Agent Customs security integration (feature branch)
+## Agent Customs security integration (local verification; not yet deployed)
 
 This branch integrates [Agent Customs v1.5.4](https://github.com/montbaga/agent-customs/releases/tag/v1.5.4) by Monty Bagati. The reviewed local modules are based on commit `380df21eaaccf19eec3a00e84c6520eeee08622e`, with source hashes and Apache-2.0 notice in `vendor/agent-customs/NOTICE.txt`. No CDN, npm install, vault or semantic judge is used. The guard checks the exact compiled partner network and quarantines suspicious replies; a secondary explicit visitor review is required even if the rules clear it. The only allowed peer action remains the QuakeShield current air-quality read with the approved coarse coordinates and no private context. Signed recalls are fetched from Agent Customs without cookies/referrer after consent, verified against the pinned public key; a failed signature/unavailable list fails closed. A verified list is cached for the page session (signature is not proof of freshness). No model tokens spent by the deterministic guard. Rules may miss attacks or reject honest inputs. CLEARED never means certified secure. Public peer catalogs/bridge code can change independently; exact scope/action/bridge restrictions, rule checks and explicit approval remain important. The guard is not a guarantee against all peer-origin network activity. Source details: `AGENT_CUSTOMS_AUDIT.md`.
 
