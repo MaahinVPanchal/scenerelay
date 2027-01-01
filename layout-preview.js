@@ -51,3 +51,9 @@ if($("peer-status"))new MutationObserver(update).observe($("peer-status"),{subtr
 $("nebius-help")?.addEventListener("click",()=>{native?.querySelector(".ns-settings")?.scrollIntoView({block:"center"})});
 
 mountGooeyNavigation(nav,navItems);mountEmberFlow(board);
+
+// Save only the visitor's non-sensitive visual palette preference locally.
+const paletteChoices=[...document.querySelectorAll('input[name="scene-palette"]')];
+const allowedPalettes=new Set(['green','ember','coral','blue']);
+const applyPalette=(value,persist=false)=>{if(!allowedPalettes.has(value))value='green';document.documentElement.dataset.scenePalette=value;for(const input of paletteChoices)input.checked=input.value===value;if(persist){try{localStorage.setItem('scenerelay-palette',value)}catch{}}};
+let rememberedPalette='green';try{rememberedPalette=localStorage.getItem('scenerelay-palette')||'green'}catch{}applyPalette(rememberedPalette);for(const input of paletteChoices)input.addEventListener('change',()=>{if(input.checked)applyPalette(input.value,true)});
