@@ -354,3 +354,46 @@ html[data-preview-layout=true] #search-scenes,html[data-preview-layout=true] #ru
 @media(prefers-reduced-motion:reduce){
  html[data-preview-layout=true] main button{animation:none!important}
 }
+
+
+/* Reference-refined Gooey Nav: dark framed navigation, white pill and travelling droplets. */
+html[data-preview-layout=true] .scene-gooey-nav{padding:4px;background:#24272c;border:1px solid #444950;border-radius:999px;gap:5px;box-shadow:0 2px 10px rgba(19,25,36,.16);overflow:visible}
+html[data-preview-layout=true] .scene-gooey-nav a{color:#e5e7eb;line-height:1.5;padding:7px 12px;font-weight:650}
+html[data-preview-layout=true] .scene-gooey-nav a[aria-current="location"]{color:#f4f4f5;mix-blend-mode:difference}
+html[data-preview-layout=true] .scene-gooey-nav a:not([aria-current]):hover{background:#393e46;color:#fff}
+html[data-preview-layout=true] .scene-gooey-nav a:focus-visible{outline:2px solid #aedbff;outline-offset:2px}
+.scene-nav-pill{background:#f4f4f5;box-shadow:0 0 8px rgba(240,250,255,.36),0 7px 24px rgba(85,171,244,.35);transition:transform .62s cubic-bezier(.22,.72,.24,1),width .60s cubic-bezier(.22,.72,.24,1),height .25s ease,opacity .15s ease}
+.scene-nav-pill::before{background:#dcefff}
+.scene-nav-pill.scene-nav-merge{animation:scene-nav-wobble .65s cubic-bezier(.18,.64,.37,1.3)}
+.scene-nav-pill.scene-nav-merge::before{animation:scene-goo-merge .62s ease-out}
+@keyframes scene-nav-wobble{0%{scale:1;opacity:1}25%{scale:.61 .76;opacity:.46}58%{scale:1.12 .94;opacity:.89}80%{scale:.97 1.04;opacity:1}100%{scale:1;opacity:1}}
+.scene-nav-drop{width:var(--scene-drop-size,8px);height:var(--scene-drop-size,8px);background:var(--scene-drop-color,#f4f4f5);box-shadow:0 0 5px #a5d8ff}
+.scene-nav-drop-pop{animation:scene-goo-travel .66s cubic-bezier(.42,.03,.22,1) both;animation-delay:calc(mod(var(--scene-drop-index,0),5)*16ms)}
+@keyframes scene-goo-travel{
+ 0%{opacity:0;transform:translate(calc(-50% + var(--scene-drop-from-x)),calc(-50% + var(--scene-drop-from-y))) scale(.7)}
+ 15%{opacity:1}
+ 47%{opacity:.98;transform:translate(calc(-50% + var(--scene-drop-x)),calc(-50% + var(--scene-drop-y))) scale(1.1)}
+ 85%{opacity:1;transform:translate(-50%,-50%) scale(.76)}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
+}
+@media(max-width:760px){html[data-preview-layout=true] .scene-gooey-nav{padding:3px;gap:2px;max-width:100%}html[data-preview-layout=true] .scene-gooey-nav a{padding:5px 6px;font-size:16px}}
+/* Reference-refined Ember Flow. Vertical hot core meets and spills over a separate
+   dark surface. The visual header is deliberately separated from text and catalog rows. */
+html[data-preview-layout=true] #snapshot-board{--scene-board-padding:max(20px,calc((100vw - 1120px)/2));background:#0c0f13!important}
+html[data-preview-layout=true] #snapshot-board>.scene-ember-field{position:relative;height:223px;margin:-46px calc(-1*var(--scene-board-padding)) 27px;inset:auto;overflow:hidden;contain:paint;isolation:isolate;opacity:1;background:#08090b;pointer-events:none;z-index:0}
+.scene-ember-field::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 87%,rgba(255,80,21,.48) 0%,rgba(255,80,21,.17) 25%,transparent 62%),radial-gradient(ellipse at 60% 12%,rgba(198,73,30,.15),transparent 29%);opacity:.9}
+.scene-ember-beam{left:60%;top:-7px;height:calc(100% - 13px);width:8px;transform:translateX(-50%);transform-origin:bottom center;border-radius:999px;background:linear-gradient(90deg,#ff751e,#ffde91 13%,#fff9d1 35%,#fff 50%,#fff5bb 65%,#ffbe4a 85%,#ff5a1f);box-shadow:0 0 8px 4px #fff0b5,0 0 21px 9px rgba(255,148,49,.9),0 0 45px 17px rgba(255,90,31,.8),0 0 95px 36px rgba(255,90,31,.24);opacity:.98;animation:scene-ember-vertical 5s ease-in-out infinite alternate;animation-play-state:paused}
+.scene-ember-fog{inset:-25% 10% -10%;height:auto;background:radial-gradient(ellipse at 57% 22%,rgba(255,151,83,.26) 0%,transparent 15%),radial-gradient(ellipse at 61% 36%,rgba(255,96,34,.3) 0%,transparent 22%),radial-gradient(ellipse at 49% 38%,rgba(165,74,43,.22) 0%,transparent 18%),radial-gradient(ellipse at 68% 31%,rgba(227,96,48,.21) 0%,transparent 23%),radial-gradient(ellipse at 40% 54%,rgba(105,59,48,.23),transparent 24%),radial-gradient(ellipse at 64% 68%,rgba(255,105,40,.19),transparent 25%);filter:blur(8px);opacity:.7;animation:scene-ember-fog-v2 7s ease-in-out infinite alternate;animation-play-state:paused}
+.scene-ember-dust{position:absolute;inset:0 24% 14% 34%;background-image:radial-gradient(circle,rgba(255,154,89,.68) 0 1px,transparent 1.4px),radial-gradient(circle,rgba(255,221,163,.65) 0 .7px,transparent 1.1px);background-size:31px 43px,47px 59px;background-position:0 0,13px 17px;mask-image:radial-gradient(ellipse at 65% 62%,black,transparent 68%);opacity:.36;animation:scene-ember-dust-flow 7s linear infinite;animation-play-state:paused}
+.scene-ember-flare{position:absolute;left:60%;bottom:0;transform:translateX(-50%);width:min(86%,960px);height:96px;background:radial-gradient(ellipse at 50% 88%,rgba(255,255,233,.95) 0%,rgba(255,218,116,.87) 5%,rgba(255,118,34,.69) 17%,rgba(255,90,31,.26) 34%,transparent 70%);opacity:.98;animation:scene-ember-impact 4s ease-in-out infinite alternate;animation-play-state:paused}
+.scene-ember-surface{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 34px));height:28px;background:#0c0f13;border-radius:22px 22px 0 0;border:1px solid #ffcd89;border-bottom:0;box-shadow:0 -3px 8px rgba(255,205,137,.86),0 -10px 25px rgba(255,90,31,.8),0 -19px 55px rgba(255,90,31,.35);z-index:2}
+.scene-ember-surface::before,.scene-ember-surface::after{content:"";position:absolute;top:-3px;width:14px;height:31px;background:linear-gradient(180deg,#ffe1a2 0%,#ff7f30 35%,rgba(255,90,31,.0) 100%);filter:blur(3px);border-radius:10px;pointer-events:none}
+.scene-ember-surface::before{left:-4px;transform:rotate(17deg)}
+.scene-ember-surface::after{right:-4px;transform:rotate(-17deg)}
+.scene-ember-field[data-playing="true"] .scene-ember-beam,.scene-ember-field[data-playing="true"] .scene-ember-fog,.scene-ember-field[data-playing="true"] .scene-ember-dust,.scene-ember-field[data-playing="true"] .scene-ember-flare{animation-play-state:running}
+@keyframes scene-ember-vertical{from{transform:translateX(-50%) scaleX(.88);opacity:.92}to{transform:translateX(-50%) scaleX(1.2);opacity:1}}
+@keyframes scene-ember-fog-v2{from{transform:translate3d(1%,0,0) scale(1);opacity:.58}to{transform:translate3d(-2%,3%,0) scale(1.09);opacity:.79}}
+@keyframes scene-ember-dust-flow{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(0,23px,0)}}
+@keyframes scene-ember-impact{from{transform:translateX(-50%) scaleX(.9);opacity:.84}to{transform:translateX(-50%) scaleX(1.04);opacity:1}}
+@media(max-width:760px){html[data-preview-layout=true] #snapshot-board>.scene-ember-field{height:146px;margin:-28px -15px 20px}.scene-ember-beam{left:60%;width:5px;box-shadow:0 0 6px 3px #fff0b5,0 0 15px 7px rgba(255,148,49,.95),0 0 32px 14px rgba(255,90,31,.75)}.scene-ember-surface{height:21px}.scene-ember-flare{height:68px}.scene-ember-fog{inset:-30% 0 -15%}}
+@media(prefers-reduced-motion:reduce){.scene-nav-pill{animation:none!important}.scene-ember-dust,.scene-ember-flare,.scene-ember-beam,.scene-ember-fog{animation:none!important}.scene-ember-beam{transform:translateX(-50%);opacity:.96}.scene-ember-fog{opacity:.63}}

@@ -7,7 +7,7 @@ export function mountGooeyNavigation(nav, linksRoot) {
   const pill = document.createElement('span');
   pill.className = 'scene-nav-pill';
   pill.setAttribute('aria-hidden', 'true');
-  const drops = Array.from({length:3}, (_,i) => {
+  const drops = Array.from({length:15}, (_,i) => {
     const drop = document.createElement('span');
     drop.className = 'scene-nav-drop';
     drop.setAttribute('aria-hidden', 'true');
@@ -25,6 +25,7 @@ export function mountGooeyNavigation(nav, linksRoot) {
     const box = link.getBoundingClientRect();
     const prev = current?.getBoundingClientRect();
     const dx = prev ? box.left - prev.left : 0;
+    const dy = prev ? box.top - prev.top : 0;
     current = link;
     for (const anchor of localLinks) {
       if (anchor === link) anchor.setAttribute('aria-current', 'location');
@@ -44,8 +45,13 @@ export function mountGooeyNavigation(nav, linksRoot) {
         const drop=drops[i];
         drop.style.left = (box.left-origin.left+box.width/2) + 'px';
         drop.style.top = (box.top-origin.top+box.height/2) + 'px';
-        drop.style.setProperty('--scene-drop-x', (dx < 0 ? 1 : -1)*(18+i*9)+'px');
-        drop.style.setProperty('--scene-drop-y', (i%2 ? 1 : -1)*(8+i*5)+'px');
+        const spread=(i%2?1:-1)*(12+(i%5)*8);
+        drop.style.setProperty('--scene-drop-from-x', (-dx+(i%3-1)*13)+'px');
+        drop.style.setProperty('--scene-drop-from-y', (-dy+(i%5-2)*5)+'px');
+        drop.style.setProperty('--scene-drop-x', (-dx*.48+Math.cos(i*2.4)*18)+'px');
+        drop.style.setProperty('--scene-drop-y', (-dy*.48+spread)+'px');
+        drop.style.setProperty('--scene-drop-size', (5+(i%4)*2.5)+'px');
+        drop.style.setProperty('--scene-drop-color', ['#f4f4f5','#d9f2ff','#c5e6ff','#f4f4f5','#e7d9ff'][i%5]);
         drop.classList.remove('scene-nav-drop-pop');
         void drop.offsetWidth;
         drop.classList.add('scene-nav-drop-pop');
@@ -84,9 +90,9 @@ export function mountEmberFlow(board) {
   const field = document.createElement('div');
   field.className = 'scene-ember-field';
   field.setAttribute('aria-hidden', 'true');
-  const beam=document.createElement('span'), fog=document.createElement('span');
-  beam.className='scene-ember-beam';fog.className='scene-ember-fog';
-  field.append(beam,fog);board.prepend(field);
+  const beam=document.createElement('span'), fog=document.createElement('span'), flare=document.createElement('span'), dust=document.createElement('span'), surface=document.createElement('span');
+  beam.className='scene-ember-beam';fog.className='scene-ember-fog';flare.className='scene-ember-flare';dust.className='scene-ember-dust';surface.className='scene-ember-surface';
+  field.append(fog,dust,beam,flare,surface);board.prepend(field);
   let visible = false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const refresh=()=>{field.dataset.playing=String(visible && !document.hidden && !reduced.matches)};
