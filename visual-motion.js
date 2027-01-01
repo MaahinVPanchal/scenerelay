@@ -88,13 +88,8 @@ export function mountGooeyNavigation(nav, linksRoot) {
 
 export function mountEmberFlow(board) {
   if (!board) return;
-  const field = document.createElement('div');
-  field.className = 'scene-ember-field';
-  field.setAttribute('aria-hidden', 'true');
-  const beam=document.createElement('span'), fog=document.createElement('span'), flare=document.createElement('span'), dust=document.createElement('span'), surface=document.createElement('span');
-  beam.className='scene-ember-beam';fog.className='scene-ember-fog';flare.className='scene-ember-flare';dust.className='scene-ember-dust';surface.className='scene-ember-surface';
-  const track=document.createElement("span"); track.className="scene-ember-pulse-track"; for(let i=0;i<3;i++){const pulse=document.createElement("span");pulse.className="scene-ember-pulse";track.append(pulse);}
-  field.append(fog,dust,beam,track,flare,surface);board.prepend(field);mountOfficialLaser(field,surface);
+  const field=board.querySelector(":scope > .scene-ember-field"),surface=field?.querySelector(".scene-ember-surface");if(!field||!surface)return;
+  mountOfficialLaser(field,surface);
   let visible = false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const refresh=()=>{field.dataset.playing=String(visible && !document.hidden && !reduced.matches)};

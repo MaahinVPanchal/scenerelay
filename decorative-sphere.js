@@ -1,9 +1,7 @@
 // SceneRelay decorative archive globe — NASA SVS #30763 Blue Marble 2015.
 // Original projection and lighting; not live satellite imagery or scientific color analysis.
 export function mountDecorativeSphere(parent) {
- let canvas=document.createElement("canvas");canvas.className="decorative-sphere";canvas.id="decorative-sphere";canvas.setAttribute("aria-hidden","true");canvas.setAttribute("role","presentation");canvas.tabIndex=-1;parent.prepend(canvas);
- const credit=document.createElement("p");credit.className="globe-credit";credit.textContent="Decorative globe · NASA Blue Marble (2015), not live imagery";credit.setAttribute("aria-hidden","true");parent.append(credit);
- queueMicrotask(()=>{const sources=document.getElementById("sources");if(!sources)return;const note=document.createElement("p"),link=document.createElement("a");link.textContent="NASA SVS Blue Marble 2015 — decorative Earth texture";link.href="https://science.nasa.gov/svs/blue-marble-2015/";link.target="_blank";link.rel="noopener noreferrer";note.append(link,document.createTextNode(" · Suomi NPP/VIIRS, credit Amy Moran and Jesse Allen. Archived visualization, not live imagery or a catalogue observation result."));sources.append(note)});
+ const canvas=parent.querySelector("#decorative-sphere");if(!canvas)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");let renderer=null,visible=true,playing=false,id=0,angle=.30,last=0,frames=0;
  const image=new Image();image.decoding="async";
  const vertex=`attribute vec2 a_position; varying vec2 v_uv; void main(){ v_uv=a_position*.5+.5; gl_Position=vec4(a_position,0.,1.); }`;

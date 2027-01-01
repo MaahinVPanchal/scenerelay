@@ -1,5 +1,4 @@
 // SceneRelay-specific policy around the reviewed Agent Customs v1.5.4 guard.
-import {installCustomsGuard} from "./vendor/agent-customs/guard.js";
 import {checkPartnerReply} from "./vendor/agent-customs/locks.js";
 import {ActionBridgeClient,sameOriginAsset} from "./runtime/action-transport.js";
 import {getApproved} from "./site-actions.js";
@@ -39,7 +38,8 @@ export function scopedBridge(ticket,onExecute=()=>{}){
   }
  };
 }
-export function installSceneCustoms(engine){
+export function installSceneCustoms(engine,installCustomsGuard){
+ if(typeof installCustomsGuard!=="function")throw Error("Guard installer missing; refuse partner calls.");
  // Fail closed on all other peers and on coded/MCP tools, even if a peer changes its network.
  const compile=engine._compile.bind(engine);
  engine._compile=async(base,manifest,entry,opts={})=>{

@@ -469,3 +469,8 @@ html[data-preview-layout=true] #inventory-list th,html[data-preview-layout=true]
    The old decorative CSS energy beads are only a fallback, never overlaid on WebGL. */
 .scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse-track{display:none!important}
 .scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse{animation-play-state:paused!important}
+/* First-paint static shell and runtime-verified guard badge. */
+.customs-indicator{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;min-height:58px;margin:10px 0 8px}.customs-indicator a[hidden]{display:none!important}.customs-indicator a{display:inline-flex;flex:0 0 auto}.customs-indicator img{display:block;width:232px;height:46px;max-width:100%}.customs-indicator p{flex:1 1 220px;margin:0!important;font-size:14px!important;line-height:1.45}.customs-indicator a:focus-visible{outline:2px solid #147b47;outline-offset:4px}.board-search-status:empty{min-height:0}.board-search-status{overflow-wrap:anywhere}
+
+/* Keep mobile nav height and active state identical before Gooey animation mounts. */
+html[data-preview-layout=true] .scene-gooey-nav[data-gooey-ready=false] a[aria-current=location]{background:#f4f4f5;color:#121618;mix-blend-mode:normal}
