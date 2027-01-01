@@ -171,3 +171,98 @@ html[data-preview-layout=true] .board-search .board-dark:focus-visible {
     background:linear-gradient(#17291d,#17291d) padding-box, linear-gradient(105deg,#26b332,#253c2b,#0bde1b) border-box;
   }
 }
+
+
+/* Readable type scale and thicker primary star orbit. */
+html[data-preview-layout=true] body{font-size:18px;line-height:1.5}
+html[data-preview-layout=true] .board-nav{min-height:58px}
+html[data-preview-layout=true] .board-logo{font-size:21px;font-weight:750}
+html[data-preview-layout=true] .board-nav-links a{font-size:16px;line-height:1.5;font-weight:580}
+html[data-preview-layout=true] .board-mast h1{font-size:clamp(48px,6.2vw,76px);line-height:1.06;letter-spacing:-.055em}
+html[data-preview-layout=true] .board-tagline{font-size:20px!important;line-height:1.45}
+html[data-preview-layout=true] .board-subtext,html[data-preview-layout=true] .board-context{font-size:16px!important;line-height:1.5}
+html[data-preview-layout=true] .board-search-status,html[data-preview-layout=true] .board-count{font-size:15px;line-height:1.5}
+html[data-preview-layout=true] .board-search input{font-size:18px!important;line-height:1.45;min-height:52px}
+html[data-preview-layout=true] .board-search .board-dark{border:4.5px solid transparent;border-radius:9px;min-height:48px;padding:8px 22px;font-size:16px;font-weight:680;box-shadow:0 0 12px rgba(38,179,50,.28)}
+html[data-preview-layout=true] .board-search .board-light,html[data-preview-layout=true] .board-reset,html[data-preview-layout=true] .board-light{font-size:16px;min-height:44px;line-height:1.45;padding:9px 15px}
+html[data-preview-layout=true] .board-controls{font-size:15px;gap:15px}
+html[data-preview-layout=true] .board-controls label{font-size:15px;line-height:1.5}
+html[data-preview-layout=true] .board-controls select{font-size:16px;line-height:1.4}
+html[data-preview-layout=true] .board-mast>.globe-credit{font-size:14px!important;line-height:1.4}
+html[data-preview-layout=true] #snapshot-board h2{font-size:clamp(28px,4vw,38px);line-height:1.2}
+html[data-preview-layout=true] #snapshot-board p,html[data-preview-layout=true] #snapshot-note{font-size:16px;line-height:1.5}
+html[data-preview-layout=true] #inventory-list th{font-size:14px;letter-spacing:.6px;font-weight:650;line-height:1.45}
+html[data-preview-layout=true] #inventory-list td{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+html[data-preview-layout=true] .scene-title{font-size:18px;line-height:1.4}
+html[data-preview-layout=true] .scene-subtitle{font-size:14px;line-height:1.5}
+html[data-preview-layout=true] #inventory-list .board-disclosure summary,html[data-preview-layout=true] .scene-rationale code,html[data-preview-layout=true] .scene-rationale a{font-size:14px;line-height:1.5}
+html[data-preview-layout=true] #inventory-list .board-cloud{font-size:26px;line-height:1.3}
+html[data-preview-layout=true] #inventory-list .board-cloud.unknown{font-size:15px!important}
+html[data-preview-layout=true] #inventory-list .board-plan-button{font-size:16px;min-height:44px;padding:8px 12px;white-space:normal}
+html[data-preview-layout=true] .board-section h2{font-size:27px;line-height:1.25}
+html[data-preview-layout=true] .board-section p,html[data-preview-layout=true] .board-source-list{font-size:17px;line-height:1.55}
+html[data-preview-layout=true] .board-status{font-size:15px!important}
+html[data-preview-layout=true] .board-disclosure>summary{font-size:17px!important;line-height:1.5}
+html[data-preview-layout=true] .board-disclosure label,html[data-preview-layout=true] .board-disclosure button{font-size:16px;line-height:1.5}
+html[data-preview-layout=true] .board-disclosure input,html[data-preview-layout=true] .board-disclosure select,html[data-preview-layout=true] .board-disclosure textarea{font-size:17px;line-height:1.5;max-width:100%;min-width:0}
+html[data-preview-layout=true] .location-candidate a,html[data-preview-layout=true] footer{font-size:14px;line-height:1.5}
+html[data-preview-layout=true] #agent-app{font-size:17px;line-height:1.5;min-width:0}
+html[data-preview-layout=true] #agent-app .ns-msg,html[data-preview-layout=true] #agent-app .ns-input,html[data-preview-layout=true] #agent-app .ns-w-form label,html[data-preview-layout=true] #agent-app .ns-w-form input,html[data-preview-layout=true] #agent-app .ns-w-form select,html[data-preview-layout=true] #agent-app textarea,html[data-preview-layout=true] #agent-app button,html[data-preview-layout=true] #agent-app .ns-settings input,html[data-preview-layout=true] #agent-app .ns-settings select{font-size:16px;line-height:1.55;max-width:100%;min-width:0}
+html[data-preview-layout=true] #agent-app .ns-w-head{font-size:18px}
+html[data-preview-layout=true] #agent-app .ns-w-desc,html[data-preview-layout=true] #agent-app .ns-hint,html[data-preview-layout=true] #agent-app .ns-in-use,html[data-preview-layout=true] #agent-app .ns-settings,html[data-preview-layout=true] #agent-app .ns-settings label{font-size:14px;line-height:1.5}
+html[data-preview-layout=true] #agent-app .ns-msg{overflow-wrap:anywhere}
+html[data-preview-layout=true] #agent-app .ns-msg pre{max-width:100%;overflow:auto}
+@media(max-width:760px){
+ html[data-preview-layout=true] body{font-size:16px}
+ html[data-preview-layout=true] .board-nav{gap:8px;align-items:center}
+ html[data-preview-layout=true] .board-nav-links{gap:12px;flex-wrap:wrap}
+ html[data-preview-layout=true] .board-nav-links a{font-size:16px}
+ html[data-preview-layout=true] .board-mast h1{font-size:clamp(43px,10vw,56px)}
+ html[data-preview-layout=true] .board-tagline{font-size:18px!important}
+ html[data-preview-layout=true] .board-search input{font-size:16px!important}
+ html[data-preview-layout=true] .board-search .board-dark{min-height:48px;padding:7px 19px}
+ html[data-preview-layout=true] .board-controls label,html[data-preview-layout=true] .board-controls select{font-size:15px}
+ html[data-preview-layout=true] #snapshot-board h2{font-size:29px}
+ html[data-preview-layout=true] #snapshot-board p,html[data-preview-layout=true] #snapshot-note{font-size:15px}
+ html[data-preview-layout=true] #inventory-list tr[data-record-id]{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
+ html[data-preview-layout=true] #inventory-list td{font-size:16px;min-width:0;max-width:100%}
+ html[data-preview-layout=true] #inventory-list td:first-child{min-width:0}
+ html[data-preview-layout=true] .scene-title{font-size:18px}
+ html[data-preview-layout=true] .scene-subtitle{font-size:14px}
+ html[data-preview-layout=true] #inventory-list .board-cloud{font-size:24px}
+ html[data-preview-layout=true] .board-section h2{font-size:24px}
+ html[data-preview-layout=true] .board-section p{font-size:16px}
+ html[data-preview-layout=true] #agent-app{padding:8px;max-width:100%;overflow-wrap:anywhere}
+ html[data-preview-layout=true] #agent-app .ns-msg{max-width:95%}
+}
+
+
+/* The second star CTA belongs to the assistant, in a distinct lower section.
+   Catalog/peer approval and plan confirmation controls intentionally stay calm. */
+html[data-preview-layout=true] #agent-app #ns-send:not(:disabled) {
+ --scene-star-angle:0deg;
+ color:#f6fff7; border:4.5px solid transparent; border-radius:9px; min-height:48px;
+ background:linear-gradient(#17291d,#17291d) padding-box,
+   conic-gradient(from var(--scene-star-angle),#0bde1b 0deg,#26b332 10deg,#216b2c 27deg,#253c2b 52deg,#253c2b 315deg,#26b332 351deg,#d6ffda 358deg,#0bde1b 360deg) border-box;
+ animation:scene-star-orbit 4s linear infinite;box-shadow:0 0 8px rgba(38,179,50,.2);
+}
+html[data-preview-layout=true] #agent-app #ns-send:not(:disabled):focus-visible {outline:2px solid #176c2b;outline-offset:3px}
+html[data-preview-layout=true] #agent-app #ns-send:disabled{animation:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+ html[data-preview-layout=true] #agent-app #ns-send:not(:disabled){animation:none;background:linear-gradient(#17291d,#17291d) padding-box,linear-gradient(105deg,#26b332,#253c2b,#0bde1b) border-box;}
+}
+
+
+/* Keep the larger text clear of the decorative globe at every width. */
+html[data-preview-layout=true] .board-mast .board-subtext{max-width:620px;margin-left:auto;margin-right:auto}
+html[data-preview-layout=true] .board-mast .board-tagline{max-width:640px;margin-left:auto;margin-right:auto}
+html[data-preview-layout=true] #inventory-count{font-size:15px;line-height:1.5}
+@media(min-width:1101px) and (max-width:1250px){
+ html[data-preview-layout=true] .board-mast .board-subtext{max-width:510px}
+ html[data-preview-layout=true] .board-mast .board-tagline{max-width:540px}
+}
+@media(max-width:1100px){
+ .decorative-sphere{position:relative!important;top:auto!important;right:auto!important;width:146px;height:146px;opacity:1;margin:-8px auto 5px}
+ html[data-preview-layout=true] .board-mast .board-subtext{max-width:640px}
+}
+@media(max-width:500px){.decorative-sphere{width:114px;height:114px}}
