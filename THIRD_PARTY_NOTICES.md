@@ -17,3 +17,5 @@ NASA Scientific Visualization Studio, Blue Marble 2015, a Suomi NPP/VIIRS global
 - Rayo is visual interaction inspiration, not copied project code.
 
 Original SceneRelay files are not offered under a new public-use license. Public repository visibility does not itself grant a license beyond the applicable service terms and third-party source licenses.
+
+- React Bits by David Haz (MIT + Commons Clause): visual inspiration only; no upstream component code copied. See DESIGN_SOURCE_AUDIT.md for exact links and implementation differences.

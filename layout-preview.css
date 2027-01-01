@@ -421,3 +421,36 @@ html[data-preview-layout=true] #snapshot-board>.scene-ember-field{--scene-flow-h
 }
 @media(max-width:760px){html[data-preview-layout=true] #snapshot-board>.scene-ember-field{--scene-flow-height:146px}.scene-ember-pulse-track{width:27px}.scene-ember-pulse{width:21px;height:40px;margin-left:-10.5px}}
 @media(prefers-reduced-motion:reduce){.scene-ember-pulse,.scene-ember-flare{animation:none!important}.scene-ember-pulse:nth-child(1){transform:translate3d(0,calc(var(--scene-flow-height)*.25),0);opacity:.9}.scene-ember-pulse:nth-child(2){transform:translate3d(0,calc(var(--scene-flow-height)*.51),0);opacity:.8}.scene-ember-pulse:nth-child(3){transform:translate3d(0,calc(var(--scene-flow-height)*.76),0);opacity:.7}}
+
+
+/* Keep the observation workspace contained, not a full-bleed dark strip.
+   Align its outside edge with the lower workspace and clip the laser inside it. */
+html[data-preview-layout=true] #snapshot-board{
+ --scene-board-padding:clamp(22px,3vw,44px);
+ width:min(1120px,calc(100% - 56px))!important;max-width:1120px!important;
+ margin:0 auto 42px!important;padding:38px var(--scene-board-padding) 44px!important;
+ border-radius:22px!important;border:1px solid #232830!important;
+ box-shadow:0 12px 36px rgba(15,23,32,.12)!important;overflow:hidden!important;
+}
+html[data-preview-layout=true] #snapshot-board>.scene-ember-field{
+ margin:-38px calc(-1*var(--scene-board-padding)) 28px!important;
+ border-radius:21px 21px 0 0
+}
+html[data-preview-layout=true] #snapshot-board .scene-ember-surface{width:calc(100% - 28px)}
+html[data-preview-layout=true] #inventory-list table{width:100%;max-width:100%}
+html[data-preview-layout=true] #inventory-list th,html[data-preview-layout=true] #inventory-list td{min-width:0}
+@media(min-width:761px) and (max-width:1000px){
+ html[data-preview-layout=true] #inventory-list table,html[data-preview-layout=true] #inventory-list tbody{display:block;width:100%}
+ html[data-preview-layout=true] #inventory-list tr:has(th){display:none}
+ html[data-preview-layout=true] #inventory-list tr[data-record-id]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 15px;padding:14px 0;border-bottom:1px solid #323a42}
+ html[data-preview-layout=true] #inventory-list tr[data-record-id][hidden]{display:none!important}
+ html[data-preview-layout=true] #inventory-list td{padding:0;min-width:0;max-width:100%}
+ html[data-preview-layout=true] #inventory-list td:first-child{grid-column:1/-1;width:auto;max-width:100%}
+ html[data-preview-layout=true] #inventory-list td:nth-child(2){white-space:normal}
+}
+@media(max-width:760px){
+ html[data-preview-layout=true] #snapshot-board{--scene-board-padding:15px;width:calc(100% - 24px)!important;margin:0 auto 26px!important;padding:28px 15px 28px!important;border-radius:14px!important}
+ html[data-preview-layout=true] #snapshot-board>.scene-ember-field{margin:-28px -15px 20px!important;border-radius:13px 13px 0 0}
+ html[data-preview-layout=true] #snapshot-board .scene-ember-surface{width:calc(100% - 20px)}
+ html[data-preview-layout=true] #inventory-list td:nth-child(2){white-space:normal;min-width:0}
+}
