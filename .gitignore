@@ -1,0 +1,23 @@
+# Credentials, local state and private evidence
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+*credentials*
+*secrets*
+node_modules/
+.vercel/
+evidence/
+logs/
+*.log
+*.har
+*.zip
+*.bundle
+browser-profile/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

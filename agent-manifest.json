@@ -1,0 +1,77 @@
+{
+  "brand": "SceneRelay",
+  "networks": [
+    {
+      "name": "scene_network",
+      "front_man": "scene_coordinator",
+      "hocon": "./scene_network.network.json",
+      "description": "Visitor-approved, portable global Earth-observation metadata planning with independent environment context.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Do you have cloud-free satellite observations for Ahmedabad?",
+        "Help me plan a satellite observation for a new public city. Show an interactive form.",
+        "Find suitable satellite observations for the reviewed city and date range."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.tokenfactory.nebius.com/v1/",
+    "mock": false,
+    "byok_router": "https://api.tokenfactory.nebius.com/v1/"
+  },
+  "allowed_peers": [
+    "https://ngominhtam1998.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "One read-only public peer; visitor consent required."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scene_network",
+    "front_man": "scene_coordinator",
+    "available": false,
+    "reason": "Static browser bundle"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scene_network",
+        "front_man": "scene_coordinator",
+        "aliases": [
+          "scene_network"
+        ],
+        "url": "scene_network"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_snapshot_observations",
+      "get_scene_scope",
+      "prepare_city_search",
+      "prepare_observation_scope",
+      "search_scene_metadata",
+      "query_public_scene_metadata"
+    ]
+  }
+}

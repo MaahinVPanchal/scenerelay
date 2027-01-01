@@ -1,0 +1,123 @@
+[
+  {
+    "label": "Copernicus Sentinel-2 L2A",
+    "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=72.45%2C22.95%2C72.7%2C23.15&datetime=2026-12-01T00%3A00%3A00Z%2F2026-12-31T23%3A59%3A59Z&limit=10",
+    "status": 200,
+    "fetchedAt": "2027-01-01T05:44:06.165740+00:00",
+    "records": [
+      {
+        "id": "S2B_MSIL2A_20261227T054239_N0513_R005_T43QBF_20261227T074131",
+        "datetime": "2026-12-27T05:42:39.024000Z",
+        "sceneCloudPercent": 0.0,
+        "sensor": "sentinel-2b",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261227T054239_N0513_R005_T43QBF_20261227T074131"
+      },
+      {
+        "id": "S2B_MSIL2A_20261227T054239_N0513_R005_T42QZL_20261227T074131",
+        "datetime": "2026-12-27T05:42:39.024000Z",
+        "sceneCloudPercent": 0.0,
+        "sensor": "sentinel-2b",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261227T054239_N0513_R005_T42QZL_20261227T074131"
+      },
+      {
+        "id": "S2C_MSIL2A_20261222T054241_N0513_R005_T43QBF_20261222T090737",
+        "datetime": "2026-12-22T05:42:41.025000Z",
+        "sceneCloudPercent": 99.69,
+        "sensor": "sentinel-2c",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20261222T054241_N0513_R005_T43QBF_20261222T090737"
+      },
+      {
+        "id": "S2C_MSIL2A_20261222T054241_N0513_R005_T42QZL_20261222T090737",
+        "datetime": "2026-12-22T05:42:41.025000Z",
+        "sceneCloudPercent": 99.4,
+        "sensor": "sentinel-2c",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20261222T054241_N0513_R005_T42QZL_20261222T090737"
+      },
+      {
+        "id": "S2B_MSIL2A_20261217T054239_N0513_R005_T43QBF_20261217T074310",
+        "datetime": "2026-12-17T05:42:39.024000Z",
+        "sceneCloudPercent": 54.08,
+        "sensor": "sentinel-2b",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261217T054239_N0513_R005_T43QBF_20261217T074310"
+      },
+      {
+        "id": "S2B_MSIL2A_20261217T054239_N0513_R005_T42QZL_20261217T074310",
+        "datetime": "2026-12-17T05:42:39.024000Z",
+        "sceneCloudPercent": 54.32,
+        "sensor": "sentinel-2b",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261217T054239_N0513_R005_T42QZL_20261217T074310"
+      },
+      {
+        "id": "S2A_MSIL2A_20261214T054231_N0513_R005_T43QBF_20261214T102104",
+        "datetime": "2026-12-14T05:42:31.024000Z",
+        "sceneCloudPercent": 0.0,
+        "sensor": "sentinel-2a",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20261214T054231_N0513_R005_T43QBF_20261214T102104"
+      },
+      {
+        "id": "S2A_MSIL2A_20261214T054231_N0513_R005_T42QZL_20261214T102104",
+        "datetime": "2026-12-14T05:42:31.024000Z",
+        "sceneCloudPercent": 0.0,
+        "sensor": "sentinel-2a",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20261214T054231_N0513_R005_T42QZL_20261214T102104"
+      },
+      {
+        "id": "S2C_MSIL2A_20261212T054231_N0513_R005_T43QBF_20261212T090946",
+        "datetime": "2026-12-12T05:42:31.025000Z",
+        "sceneCloudPercent": 1.39,
+        "sensor": "sentinel-2c",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20261212T054231_N0513_R005_T43QBF_20261212T090946"
+      },
+      {
+        "id": "S2C_MSIL2A_20261212T054231_N0513_R005_T42QZL_20261212T090946",
+        "datetime": "2026-12-12T05:42:31.025000Z",
+        "sceneCloudPercent": 0.61,
+        "sensor": "sentinel-2c",
+        "sourceUrl": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20261212T054231_N0513_R005_T42QZL_20261212T090946"
+      }
+    ]
+  },
+  {
+    "label": "NASA HLS Landsat",
+    "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5",
+    "status": 200,
+    "fetchedAt": "2027-01-01T05:44:06.174350+00:00",
+    "records": [
+      {
+        "id": "HLS.L30.T42QZL.2026335T053258.v2.0",
+        "datetime": "2026-12-01T05:32:58.255Z",
+        "sceneCloudPercent": null,
+        "sensor": "HLS Landsat (L30)",
+        "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5"
+      },
+      {
+        "id": "HLS.L30.T43QBF.2026335T053258.v2.0",
+        "datetime": "2026-12-01T05:32:58.255Z",
+        "sceneCloudPercent": null,
+        "sensor": "HLS Landsat (L30)",
+        "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5"
+      },
+      {
+        "id": "HLS.L30.T43QBF.2026342T053911.v2.0",
+        "datetime": "2026-12-08T05:39:11.823Z",
+        "sceneCloudPercent": null,
+        "sensor": "HLS Landsat (L30)",
+        "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5"
+      },
+      {
+        "id": "HLS.L30.T42QZL.2026342T053911.v2.0",
+        "datetime": "2026-12-08T05:39:11.823Z",
+        "sceneCloudPercent": null,
+        "sensor": "HLS Landsat (L30)",
+        "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5"
+      },
+      {
+        "id": "HLS.L30.T43QBF.2026343T053256.v2.0",
+        "datetime": "2026-12-09T05:32:56.419Z",
+        "sceneCloudPercent": null,
+        "sensor": "HLS Landsat (L30)",
+        "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HLSL30&version=2.0&bounding_box=72.45%2C22.95%2C72.7%2C23.15&temporal=2026-12-01T00%3A00%3A00Z%2C2026-12-31T23%3A59%3A59Z&page_size=5"
+      }
+    ]
+  }
+]
