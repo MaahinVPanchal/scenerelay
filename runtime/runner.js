@@ -643,7 +643,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
   }
 
   if (entry.kind === "remote") {
-    const requestText = argsToText(args);
+    const requestText = ctx.scenePeerPolicy ? ctx.scenePeerPolicy.prepare(entry.url, ctx.baseOrigin) : argsToText(args);
     const host = hostOfUrl(entry.url);
     const parsed = parseExternalAgent(entry.url, ctx.baseOrigin);
     const budgetKey = `${parsed.origin}::${parsed.agentName}`;
@@ -667,7 +667,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       let decision;
       try {
         decision = await ctx.requestConsent?.({
-          kind: "network", peerLabel: entry.label || host, peerOrigin: host, requestText, est,
+          kind: "network", peerLabel: ctx.scenePeerPolicy ? `${entry.label || host} (Agent Customs signed recall check from montbaga.github.io; no cookies or referrer)` : (entry.label || host), peerOrigin: host, requestText, est,
         });
       } catch (err) {
         releaseRemoteBudget(ctx.composition, budgetKey);
@@ -680,6 +680,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       }
     }
     // Approved — only now fetch-and-run the peer network.
+    ctx.scenePeerPolicy?.verify();
     let session;
     try {
       session = await ctx.resolveRemote(entry.url, chain, parentSpan);

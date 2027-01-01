@@ -139,21 +139,21 @@ export class ActionBridgeClient {
   }
 }
 
-export async function registerRemoteActions(registry, scope, manifest) {
+export async function registerRemoteActions(registry, scope, manifest, Client = ActionBridgeClient) {
   if (!manifest.actions) return;
   if (manifest.actions.version !== 1) throw new Error("Unsupported action protocol.");
   const url = sameOriginAsset(scope.base, manifest.actions.bridge);
   registry.remoteLoads ||= new Map();
   const key = `${scope.base}::${scope.network}`;
   if (registry.remoteLoads.has(key)) return registry.remoteLoads.get(key);
-  const loading = discoverRemoteActions(registry, scope, url, manifest.brand);
+  const loading = discoverRemoteActions(registry, scope, url, manifest.brand, Client);
   registry.remoteLoads.set(key, loading);
   try { await loading; } catch (error) { registry.remoteLoads.delete(key); throw error; }
   finally { registry.onChange?.(); }
 }
 
-async function discoverRemoteActions(registry, scope, url, brand) {
-  const client = new ActionBridgeClient(url, brand);
+async function discoverRemoteActions(registry, scope, url, brand, Client) {
+  const client = new Client(url, brand);
   const registered = [];
   try {
     try { await client.connect(); }
@@ -164,7 +164,7 @@ async function discoverRemoteActions(registry, scope, url, brand) {
     for (const definition of catalog) registered.push(registry.register(scope, definition, async (args, { requestId, signal, slyData }) => {
       // Mutations are approved on the owning origin in a top-level window. The
       // receiving bridge enforces this independently of the caller's catalog.
-      const executor = new ActionBridgeClient(url, brand);
+      const executor = new Client(url, brand);
       const abort = () => executor.dispose();
       signal?.addEventListener("abort", abort, { once: true });
       try {

@@ -184,10 +184,11 @@ export class Engine {
   // "always" per origin; defaults to allow when no UI hook is attached (headless).
   async requestConsent(info, composition = null) {
     return this.askVisitor(async () => {
-      if (this.consent.get(info.peerOrigin) === "always") return "allow";
-      if (typeof this.onConsent !== "function") return "allow";
+      const scopedPeer = !!this.scenePeerPolicy && info.kind === "network";
+      if (!scopedPeer && this.consent.get(info.peerOrigin) === "always") return "allow";
+      if (typeof this.onConsent !== "function") return scopedPeer ? "decline" : "allow";
       const decision = await this.onConsent(info);
-      if (decision === "always") { this.consent.set(info.peerOrigin, "always"); return "allow"; }
+      if (decision === "always") { if (scopedPeer) return "decline"; this.consent.set(info.peerOrigin, "always"); return "allow"; }
       if (decision === "allow" || decision === "decline") return decision;
       // An unknown hook answer must not open a cross-site call.
       console.warn(`onConsent answered ${JSON.stringify(decision)}; treated as "decline"`);
@@ -445,6 +446,7 @@ export class Engine {
       resolveMcp: (ref, parentSpan) => self.resolveMcp(ref, parentSpan, slyData, manifest),
       resolveLink: (ref, parentSpan) => self.resolveLink(ref, network, base, parentSpan, composition, manifest),
       requestConsent: (info) => self.requestConsent(info, composition),
+      scenePeerPolicy: self.scenePeerPolicy, // SceneRelay scope and exact peer boundary
       confirmWebsiteActions: (items) => self.askVisitor(() => self.onActionConfirm(items), composition),
       // LangChain.js AgentRunner intrinsic (neuro-san-web owns the loop)
       // The bundled LangChain runner expects an HTTP OpenAI-compatible endpoint.
@@ -518,7 +520,7 @@ export class Engine {
         toolBundle: manifest.coded_tools?.bundle ? resolveUrl(base, manifest.coded_tools.bundle) : null,
       };
       const { network, bundleUrl, integrity, llm } = await this._compile(base, manifest, entry);
-      await registerRemoteActions(this.actions, { base, network: network.name }, manifest);
+      await registerRemoteActions(this.actions, { base, network: network.name }, manifest, this.scenePeerPolicy?.client());
       this.trace.end(fetchSpan, { network: network.name, fetchedUrls, peerOrigin: hostOf(origin), brand: manifest.brand });
       session = new Session(this, { network, base, bundleUrl, integrity, manifest, llm, fetchedUrls, brand: manifest.brand });
       this.registry.set(origin, lastSeg, session);

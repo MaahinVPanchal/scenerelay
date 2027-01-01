@@ -19,3 +19,7 @@ NASA Scientific Visualization Studio, Blue Marble 2015, a Suomi NPP/VIIRS global
 Original SceneRelay files are not offered under a new public-use license. Public repository visibility does not itself grant a license beyond the applicable service terms and third-party source licenses.
 
 - React Bits by David Haz (MIT + Commons Clause): integrated exact LaserFlow shader and palette; the other two effects remain visual inspiration only. Full upstream license and pin: vendor/react-bits-laserflow/LICENSE.md and SOURCE.md. See DESIGN_SOURCE_AUDIT.md for exact links and implementation differences.
+
+
+## Agent Customs (feature branch)
+Copyright 2026 Monty Bagati. Apache License 2.0. Pinned v1.5.4 / `380df21eaaccf19eec3a00e84c6520eeee08622e`. The integrated source files are unchanged except attribution headers; original digests and complete upstream license are in `vendor/agent-customs/NOTICE.txt` and `LICENSE.md`. SceneRelay-specific policy is `customs-integration.js`; native runtime adaptations are identified in `AGENT_CUSTOMS_AUDIT.md`. No endorsement implied.
