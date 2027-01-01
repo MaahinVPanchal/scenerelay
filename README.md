@@ -8,8 +8,8 @@ The problem is fragmented observation discovery: dates, locations, sensors, clou
 
 ## Project status
 
-- **Public V1 prototype:** https://scenerelay.vercel.app/ (earlier verified implementation).
-- **This repository:** latest locally tested observation board, geographical search, native interactive forms and 4K decorative globe. It has not yet replaced V1 in production.
+- **Public website:** https://scenerelay.vercel.app/ (production SceneRelay release).
+- **This repository:** the SceneRelay release source, including the observation board, geographical search, native interactive forms, 4K decorative globe, and official licensed LaserFlow shader. Production deployment and repository revision are independently verified.
 - Created independently for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The [official rules](https://cognizant-agenticweb.devpost.com/rules) govern submission; deadline 11 January 2027, 16:00 UTC (21:30 IST).
 - This is a research-oriented metadata planning prototype, not an official NASA, ESA, Cognizant or NANDA product.
 
@@ -132,7 +132,7 @@ Browser verification on the latest local implementation:
 - Actual public Jamnagar catalog requests: Copernicus HTTP 200, 5 records; NASA CMR HTTP 200, 5 records. These were bounded metadata results, not guaranteed full matches. Requests used no Authorization header.
 - Natural Ahmedabad query and third-scene selection through the native CRUSE flow; visitor-owned Nebius was also tested in the earlier functional implementation.
 - Snapshot source filter, reset, navigation, empty-key Nebius setup, desktop/mobile layouts, and no horizontal overflow at 390 px.
-- Earlier public V1 verified independent QuakeShield read; latest UI has not been redeployed. Earlier local official Stage 1 scripted checker passed, with real-model conformance skipped. Re-run against this exact repository and final public deployment before submission.
+- Earlier public V1 verified independent QuakeShield read; independent peer availability can change and must be reverified for the latest public release. Earlier local official Stage 1 scripted checker passed, with real-model conformance skipped. Re-run against this exact repository and final public deployment before submission.
 
 The public catalog fixture in `fixtures/inventory-refresh-source.json` is retained only to verify the 15 checked-in public records against source responses. Local screenshots, session state, activity logs, private keys, and browser profiles are deliberately excluded.
 
@@ -148,7 +148,7 @@ For official interoperability validation see the [Cognizant conformance guide](h
 
 ## Remaining before submission
 
-- Deploy this exact latest tested repository separately to public HTTPS, after review; verify manifest, native runtime and consented peer read in that deployment.
+- Verify the production release and retain public manifest, native runtime and independent consented peer evidence; recheck external service availability before submission.
 - Run the official current conformance checker and separately retest real BYOK with a visitor-owned model.
 - Add a usable geographic/radius map preview if helpful, without misleading image overlays; expand place resolution/coverage.
 - Record the required Devpost demo and capture genuine screenshots after final deployment; prepare submission narrative, limitations, project links, and reviewer walkthrough.

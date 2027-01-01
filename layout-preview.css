@@ -464,3 +464,8 @@ html[data-preview-layout=true] #inventory-list th,html[data-preview-layout=true]
 .scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface{z-index:0;box-shadow:none;border-color:transparent}
 .scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface::before,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface::after{display:none}
 .scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse-track{z-index:2}
+
+/* The official shader already renders its own beam glitter and moving fog.
+   The old decorative CSS energy beads are only a fallback, never overlaid on WebGL. */
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse-track{display:none!important}
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse{animation-play-state:paused!important}
