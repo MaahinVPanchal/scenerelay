@@ -266,3 +266,91 @@ html[data-preview-layout=true] #inventory-count{font-size:15px;line-height:1.5}
  html[data-preview-layout=true] .board-mast .board-subtext{max-width:640px}
 }
 @media(max-width:500px){.decorative-sphere{width:114px;height:114px}}
+
+
+/* Original Gooey navigation. The measured pill follows anchors (including keyboard activation). */
+html[data-preview-layout=true] .scene-gooey-nav{position:relative;isolation:isolate;gap:7px;align-items:center}
+html[data-preview-layout=true] .scene-gooey-nav a{position:relative;z-index:2;padding:7px 12px;border-radius:999px;line-height:1.5;white-space:nowrap;transition:color .22s ease;text-decoration:none}
+html[data-preview-layout=true] .scene-gooey-nav a[aria-current="location"]{color:#f8fff8}
+html[data-preview-layout=true] .scene-gooey-nav a:focus-visible{outline:2px solid #26b332;outline-offset:3px}
+html[data-preview-layout=true] .scene-gooey-nav a:not([aria-current]):hover{background:#d7e0d8}
+.scene-nav-pill{position:absolute;z-index:0;top:0;left:0;opacity:0;pointer-events:none;border-radius:999px;background:#20392a;box-shadow:0 2px 7px rgba(26,61,38,.17);transition:transform .39s cubic-bezier(.22,.75,.22,1),width .38s cubic-bezier(.22,.75,.22,1),height .25s ease,opacity .15s ease}
+.scene-nav-pill[data-ready="true"]{opacity:1}
+.scene-nav-pill::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#2e6040;opacity:0;pointer-events:none}
+.scene-nav-pill.scene-nav-merge::before{animation:scene-goo-merge .4s ease-out}
+@keyframes scene-goo-merge{0%{opacity:.75;transform:translateX(calc(var(--scene-trail-direction, -1)*7px)) scaleX(1.18) scaleY(.79)}65%{opacity:.45;transform:translateX(0) scaleX(.97) scaleY(1.06)}100%{opacity:0;transform:scale(1)}}
+.scene-nav-drop{position:absolute;z-index:1;width:8px;height:8px;border-radius:50%;background:#2e6040;opacity:0;pointer-events:none}
+.scene-nav-drop-pop{animation:scene-goo-drop .49s ease-out both;animation-delay:calc(var(--scene-drop-index,0)*28ms)}
+@keyframes scene-goo-drop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}28%{opacity:.68;transform:translate(calc(-50% + var(--scene-drop-x)),calc(-50% + var(--scene-drop-y))) scale(.82)}100%{opacity:0;transform:translate(-50%,-50%) scale(.1)}}
+html[data-preview-layout=true] #snapshot-board,html[data-preview-layout=true] #sources,html[data-preview-layout=true] #connect,html[data-preview-layout=true] #assistant,html[data-preview-layout=true] #home{scroll-margin-top:85px}
+@media(max-width:760px){
+ html[data-preview-layout=true] .scene-gooey-nav{gap:2px;flex-wrap:wrap}
+ html[data-preview-layout=true] .scene-gooey-nav a{padding:6px 7px;font-size:16px}
+ html[data-preview-layout=true] #snapshot-board,html[data-preview-layout=true] #sources,html[data-preview-layout=true] #connect,html[data-preview-layout=true] #assistant,html[data-preview-layout=true] #home{scroll-margin-top:125px}
+}
+/* Ember Laser Flow: CSS atmospheric beam in the dark board. The effect is decorative, not imagery.
+   Limit paint to a small, clipped board header; transforms only animate while visible. */
+html[data-preview-layout=true] #snapshot-board{position:relative;isolation:isolate;overflow:hidden}
+html[data-preview-layout=true] #snapshot-board>*:not(.scene-ember-field){position:relative;z-index:1}
+.scene-ember-field{position:absolute;z-index:0;pointer-events:none;user-select:none;overflow:hidden;inset:0 0 auto;height:clamp(260px,42vw,520px);contain:strict;opacity:.9;background:radial-gradient(ellipse at 91% 0%,rgba(255,90,31,.12),transparent 48%)}
+.scene-ember-beam{position:absolute;left:87%;top:-13%;height:120%;width:4px;border-radius:999px;transform:rotate(22deg);transform-origin:top center;background:linear-gradient(180deg,transparent 0%,#ff5a1f 12%,#ffd1a2 34%,rgba(255,90,31,.7) 52%,transparent 86%);box-shadow:0 0 14px 4px rgba(255,90,31,.38),0 0 44px 12px rgba(255,90,31,.15);opacity:.68;animation:scene-ember-laser 8s ease-in-out infinite alternate;animation-play-state:paused}
+.scene-ember-fog{position:absolute;left:57%;right:-4%;top:-11%;height:93%;background:radial-gradient(ellipse at 75% 17%,rgba(255,90,31,.2) 0%,rgba(255,90,31,.07) 28%,transparent 65%),radial-gradient(ellipse at 57% 40%,rgba(128,49,25,.075),transparent 65%);opacity:.55;animation:scene-ember-haze 10s ease-in-out infinite alternate;animation-play-state:paused}
+.scene-ember-field[data-playing="true"] .scene-ember-beam,.scene-ember-field[data-playing="true"] .scene-ember-fog{animation-play-state:running}
+@keyframes scene-ember-laser{from{transform:translate3d(-8px,0,0) rotate(18deg);opacity:.48}to{transform:translate3d(16px,8px,0) rotate(25deg);opacity:.78}}
+@keyframes scene-ember-haze{from{transform:translate3d(0,0,0) scale(.96);opacity:.44}to{transform:translate3d(-15px,9px,0) scale(1.04);opacity:.62}}
+@media(max-width:760px){.scene-ember-field{height:270px;opacity:.7}.scene-ember-beam{left:94%;width:3px}.scene-ember-fog{left:62%;right:-20%}}
+@media(prefers-reduced-motion:reduce){.scene-nav-pill,.scene-gooey-nav a{transition:none!important}.scene-nav-pill::before,.scene-nav-drop,.scene-ember-beam,.scene-ember-fog{animation:none!important}.scene-ember-beam{transform:rotate(22deg);opacity:.5}.scene-ember-fog{opacity:.5}}
+
+
+/* Three-pixel star borders, with semantic color families. Repeated rows share a family
+   to keep the board readable; only Search and Send orbit continuously. */
+html[data-preview-layout=true] main button{
+ --scene-button-surface:#f6f9fa;--scene-button-ink:#253b43;
+ --scene-star-core:#9ed8e6;--scene-star-color:#4d8fa4;--scene-star-tail:#91b6c4;--scene-star-dim:#c9dce1;--scene-star-angle:24deg;
+}
+html[data-preview-layout=true] .board-search .board-dark{
+ --scene-button-surface:#17291d;--scene-button-ink:#f6fff7;
+ --scene-star-core:#d6ffda;--scene-star-color:#26b332;--scene-star-tail:#0bde1b;--scene-star-dim:#253c2b;--scene-star-angle:0deg;
+}
+html[data-preview-layout=true] #agent-app #ns-send{
+ --scene-button-surface:#142b3d;--scene-button-ink:#f4fbff;
+ --scene-star-core:#d2faff;--scene-star-color:#2896e7;--scene-star-tail:#19d6ee;--scene-star-dim:#294b62;--scene-star-angle:0deg;
+}
+html[data-preview-layout=true] .board-search .board-light,html[data-preview-layout=true] .board-shortcuts button,html[data-preview-layout=true] #load-agent{
+ --scene-button-surface:#e8f1fb;--scene-button-ink:#1b4166;
+ --scene-star-core:#c6e7ff;--scene-star-color:#427fc5;--scene-star-tail:#70b5f7;--scene-star-dim:#b6cadf;
+}
+html[data-preview-layout=true] .board-reset,html[data-preview-layout=true] #agent-app .ns-w-btn.ghost,html[data-preview-layout=true] #agent-app button[data-act="cancel"],html[data-preview-layout=true] #agent-app .ns-modal-close{
+ --scene-button-surface:#f5f7f8;--scene-button-ink:#303c46;
+ --scene-star-core:#f5fafc;--scene-star-color:#7e8c97;--scene-star-tail:#c3cbd1;--scene-star-dim:#d8dee3;
+}
+html[data-preview-layout=true] #find-city,html[data-preview-layout=true] #manual-use,html[data-preview-layout=true] .location-candidate button{
+ --scene-button-surface:#e7f6f2;--scene-button-ink:#174b3e;
+ --scene-star-core:#baffec;--scene-star-color:#218d73;--scene-star-tail:#57c6ad;--scene-star-dim:#abd6ca;
+}
+html[data-preview-layout=true] #search-scenes,html[data-preview-layout=true] #run-peer,html[data-preview-layout=true] #agent-app .ns-w-actions button:not(.ghost):not([data-act="cancel"]){
+ --scene-button-surface:#fff5e3;--scene-button-ink:#66430f;
+ --scene-star-core:#fff0ae;--scene-star-color:#b88426;--scene-star-tail:#e3ae43;--scene-star-dim:#dec996;
+}
+html[data-preview-layout=true] #inventory-list button{
+ --scene-button-surface:#171e26;--scene-button-ink:#f5d69c;
+ --scene-star-core:#ffe3ab;--scene-star-color:#dcae48;--scene-star-tail:#f3c467;--scene-star-dim:#5e4b30;
+}
+html[data-preview-layout=true] #download-proof,html[data-preview-layout=true] #nebius-help,html[data-preview-layout=true] #agent-app .ns-settings button,html[data-preview-layout=true] #agent-app .ns-devtoggle{
+ --scene-button-surface:#f3edfa;--scene-button-ink:#493564;
+ --scene-star-core:#f0deff;--scene-star-color:#9165b7;--scene-star-tail:#c69af0;--scene-star-dim:#d7c3e6;
+}
+html[data-preview-layout=true] main button:not(:disabled):not([aria-disabled="true"]){
+ border:3px solid transparent!important;
+ color:var(--scene-button-ink)!important;
+ background:linear-gradient(var(--scene-button-surface),var(--scene-button-surface)) padding-box,
+ conic-gradient(from var(--scene-star-angle),var(--scene-star-tail) 0deg,var(--scene-star-color) 13deg,var(--scene-star-dim) 45deg,var(--scene-star-dim) 306deg,var(--scene-star-color) 346deg,var(--scene-star-core) 357deg,var(--scene-star-tail) 360deg) border-box!important;
+}
+html[data-preview-layout=true] main button:not(:disabled):not([aria-disabled="true"]):hover{box-shadow:0 0 9px color-mix(in srgb,var(--scene-star-color) 28%,transparent)}
+html[data-preview-layout=true] main button:not(:disabled):not([aria-disabled="true"]):focus-visible{outline:2px solid var(--scene-star-color);outline-offset:3px}
+html[data-preview-layout=true] main button:disabled,html[data-preview-layout=true] main button[aria-disabled="true"]{border:3px solid #aeb7bc!important;background:#e2e6e8!important;color:#67717a!important;animation:none!important;box-shadow:none!important}
+html[data-preview-layout=true] .board-search .board-dark:not(:disabled),html[data-preview-layout=true] #agent-app #ns-send:not(:disabled){animation:scene-star-orbit 4s linear infinite}
+html[data-preview-layout=true] #search-scenes,html[data-preview-layout=true] #run-peer,html[data-preview-layout=true] #agent-app .ns-w-actions button{animation:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){
+ html[data-preview-layout=true] main button{animation:none!important}
+}

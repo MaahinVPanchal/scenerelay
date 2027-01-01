@@ -118,7 +118,7 @@ SceneRelay implements Cognizant's native Open Agentic Web mechanism, including `
 | [runtime/](runtime/) | Vendored and locally adapted Cognizant/nsDeploy browser runtime |
 | [decorative-sphere.js](decorative-sphere.js) | Decorative archive Earth globe |
 
-The primary Search action uses an original lightweight CSS-only green orbit border, inspired by the React Bits StarBorder concept, with static reduced-motion fallback. No React dependency or installer is required.
+The interface uses original lightweight CSS/DOM analogues inspired by React Bits [StarBorder](https://reactbits.dev/animations/star-border), [Gooey Nav](https://reactbits.dev/c/components/gooey-nav), and [Laser Flow](https://reactbits.dev/c/animations/laser-flow?preset=ember&fog=0.5&color=ff5a1f). Semantic 3px star borders distinguish action families; Search and Send animate while consent actions remain static. The active nav follows native anchors, and the Ember board beam pauses offscreen. Reduced-motion preferences disable animation. No React dependency, copied component implementation, or installer is required.
 
 The 4K image is an archival NASA texture, rendered locally with a bounded low-power renderer and motion accessibility controls. It is not a live Earth view, current clouds or the actual image of any catalog scene.
 

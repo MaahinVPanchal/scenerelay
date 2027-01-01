@@ -1,6 +1,7 @@
 import {classifyBoardSearch,cachedPublicPlaces,suggestPublicPlace} from "./board-search-routing.js";
 import {stageCityRequest,getDraft,getCityRequest,getApproved} from "./site-actions.js";
 import {mountDecorativeSphere} from "./decorative-sphere.js";
+import {mountGooeyNavigation,mountEmberFlow} from "./visual-motion.js";
 // SceneRelay wide-board review: preserve original live controls, native runtime and actions.
 import {snapshotInventory} from "./inventory.js";
 const $=id=>document.getElementById(id);
@@ -81,3 +82,4 @@ if(native){new MutationObserver(update).observe(native,{subtree:true,childList:t
 if($("peer-status"))new MutationObserver(update).observe($("peer-status"),{subtree:true,childList:true,characterData:true});
 $("nebius-help")?.addEventListener("click",()=>{native?.querySelector(".ns-settings")?.scrollIntoView({block:"center"})});
 document.documentElement.dataset.previewLayout="true";
+mountGooeyNavigation(nav,navItems);mountEmberFlow(board);
