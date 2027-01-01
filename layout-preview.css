@@ -397,3 +397,27 @@ html[data-preview-layout=true] #snapshot-board>.scene-ember-field{position:relat
 @keyframes scene-ember-impact{from{transform:translateX(-50%) scaleX(.9);opacity:.84}to{transform:translateX(-50%) scaleX(1.04);opacity:1}}
 @media(max-width:760px){html[data-preview-layout=true] #snapshot-board>.scene-ember-field{height:146px;margin:-28px -15px 20px}.scene-ember-beam{left:60%;width:5px;box-shadow:0 0 6px 3px #fff0b5,0 0 15px 7px rgba(255,148,49,.95),0 0 32px 14px rgba(255,90,31,.75)}.scene-ember-surface{height:21px}.scene-ember-flare{height:68px}.scene-ember-fog{inset:-30% 0 -15%}}
 @media(prefers-reduced-motion:reduce){.scene-nav-pill{animation:none!important}.scene-ember-dust,.scene-ember-flare,.scene-ember-beam,.scene-ember-fog{animation:none!important}.scene-ember-beam{transform:translateX(-50%);opacity:.96}.scene-ember-fog{opacity:.63}}
+
+
+/* Visible downward energy packets on the vertical beam. The bright packets travel
+   along the core into the rim instead of simply breathing the whole glow. */
+html[data-preview-layout=true] #snapshot-board>.scene-ember-field{--scene-flow-height:223px}
+.scene-ember-beam{background:linear-gradient(90deg,#ff6419,#ffa631 14%,#ffd47d 35%,#ffbe59 50%,#ffe5a0 65%,#ffac38 85%,#ff5a1f)}
+.scene-ember-pulse-track{position:absolute;left:60%;top:0;width:35px;height:calc(100% - 21px);transform:translateX(-50%);overflow:hidden;pointer-events:none;z-index:1;contain:paint}
+.scene-ember-pulse{position:absolute;left:50%;top:0;width:27px;height:53px;margin-left:-13.5px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,#fff 0%,#fff 11%,#fffcd8 20%,#ffe38a 29%,rgba(255,135,27,.82) 44%,transparent 70%);box-shadow:none;opacity:.98;animation:scene-ember-downstream 1.8s linear infinite;animation-delay:var(--scene-pulse-delay,0s);animation-play-state:paused;will-change:transform}
+.scene-ember-pulse:nth-child(2){--scene-pulse-delay:-.6s}
+.scene-ember-pulse:nth-child(3){--scene-pulse-delay:-1.2s}
+.scene-ember-field[data-playing="true"] .scene-ember-pulse{animation-play-state:running}
+@keyframes scene-ember-downstream{
+ 0%{transform:translate3d(0,-65px,0) scale(.74,1.12);opacity:0}
+ 12%{opacity:1}
+ 78%{transform:translate3d(0,calc(var(--scene-flow-height) - 52px),0) scale(1.05,.95);opacity:1}
+ 100%{transform:translate3d(0,calc(var(--scene-flow-height) + 35px),0) scale(.68,.7);opacity:0}
+}
+.scene-ember-flare{animation:scene-ember-impact-stream 1.8s ease-in-out infinite;animation-play-state:paused}
+@keyframes scene-ember-impact-stream{
+ 0%,33%,66%,100%{transform:translateX(-50%) scaleX(.92);opacity:.76}
+ 17%,50%,83%{transform:translateX(-50%) scaleX(1.06);opacity:1}
+}
+@media(max-width:760px){html[data-preview-layout=true] #snapshot-board>.scene-ember-field{--scene-flow-height:146px}.scene-ember-pulse-track{width:27px}.scene-ember-pulse{width:21px;height:40px;margin-left:-10.5px}}
+@media(prefers-reduced-motion:reduce){.scene-ember-pulse,.scene-ember-flare{animation:none!important}.scene-ember-pulse:nth-child(1){transform:translate3d(0,calc(var(--scene-flow-height)*.25),0);opacity:.9}.scene-ember-pulse:nth-child(2){transform:translate3d(0,calc(var(--scene-flow-height)*.51),0);opacity:.8}.scene-ember-pulse:nth-child(3){transform:translate3d(0,calc(var(--scene-flow-height)*.76),0);opacity:.7}}

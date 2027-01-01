@@ -92,7 +92,8 @@ export function mountEmberFlow(board) {
   field.setAttribute('aria-hidden', 'true');
   const beam=document.createElement('span'), fog=document.createElement('span'), flare=document.createElement('span'), dust=document.createElement('span'), surface=document.createElement('span');
   beam.className='scene-ember-beam';fog.className='scene-ember-fog';flare.className='scene-ember-flare';dust.className='scene-ember-dust';surface.className='scene-ember-surface';
-  field.append(fog,dust,beam,flare,surface);board.prepend(field);
+  const track=document.createElement("span"); track.className="scene-ember-pulse-track"; for(let i=0;i<3;i++){const pulse=document.createElement("span");pulse.className="scene-ember-pulse";track.append(pulse);}
+  field.append(fog,dust,beam,track,flare,surface);board.prepend(field);
   let visible = false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const refresh=()=>{field.dataset.playing=String(visible && !document.hidden && !reduced.matches)};
