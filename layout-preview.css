@@ -454,3 +454,13 @@ html[data-preview-layout=true] #inventory-list th,html[data-preview-layout=true]
  html[data-preview-layout=true] #snapshot-board .scene-ember-surface{width:calc(100% - 20px)}
  html[data-preview-layout=true] #inventory-list td:nth-child(2){white-space:normal;min-width:0}
 }
+
+
+/* Official React Bits shader, mounted as an integrated decorative application canvas.
+   The original CSS stage remains visible until a verified successful first WebGL draw. */
+.scene-official-laser{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:none;pointer-events:none}
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-official-laser{display:block}
+.scene-ember-field[data-laser-renderer="webgl2"]::before,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-fog,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-dust,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-beam,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-flare{display:none!important;animation:none!important}
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface{z-index:0;box-shadow:none;border-color:transparent}
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface::before,.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-surface::after{display:none}
+.scene-ember-field[data-laser-renderer="webgl2"] .scene-ember-pulse-track{z-index:2}

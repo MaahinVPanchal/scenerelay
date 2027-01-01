@@ -1,0 +1,5 @@
+# Integrated React Bits LaserFlow shader
+Copyright David Haz (2026). License: verbatim LICENSE.md. This is included only as part of the SceneRelay application; no standalone component package or sublicensing is offered.
+Upstream: https://github.com/DavidHDev/react-bits/blob/4c1952cc331503abf366deb89df63eaca81f74d3/src/content/Animations/LaserFlow/LaserFlow.jsx
+Source blob SHA256: 38e903a743d2ce814c5d76e15bb32306cd1207af8915613a0eec49c85d556f31
+Unchanged vertex and fragment shader strings and palette/tint functions extracted from the official source. React JSX and hook lifecycle omitted; original SceneRelay wrapper binds the public Ember preset and local surface, disables remote reveal images, caps raster/fps, pauses offscreen, respects reduced motion and preserves CSS fallback. The app-specific downward beads are original. No upstream StarBorder or GooeyNav source is copied.
