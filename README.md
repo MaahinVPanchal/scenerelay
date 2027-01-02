@@ -11,7 +11,7 @@ The problem is fragmented observation discovery: dates, locations, sensors, clou
 - **Public website:** https://scenerelay.vercel.app/ (production SceneRelay release).
 - **This source:** the deployed production workspace includes the reviewed Agent Customs security integration, observation board, geographic search, native interactive forms, 4K decorative globe, and licensed LaserFlow shader.
 - Created independently for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The [official rules](https://cognizant-agenticweb.devpost.com/rules) govern submission; deadline 11 January 2027, 16:00 UTC (21:30 IST).
-- This is a research-oriented metadata planning prototype, not an official NASA, ESA, Cognizant or NANDA product.
+- This is a research-oriented metadata planning and bounded satellite analysis prototype, not an official NASA, ESA, Cognizant or NANDA product.
 
 ## What works
 
@@ -136,7 +136,7 @@ The 4K image is an archival NASA texture, rendered locally with a bounded low-po
 
 ## Verified behavior and tests
 
-Run `npm test`. **15/15 unit/regression tests passed** on 1 January 2027, including scope bounds, dateline split, explicit consent, no-key/provider binding, cloud classification, native CRUSE data validation, exact public snapshot provenance, and numbered-scene selection.
+Run `npm test` on the public release branch for the existing 22 tests. The expanded Earth Change R6 evaluation suite (65 tests, including the original 22) is maintained on the separate local `test/earth-change-r6` branch; its new test modules and evidence fixture are intentionally not included here. Historical result: **15/15 unit/regression tests passed** on 1 January 2027, including scope bounds, dateline split, explicit consent, no-key/provider binding, cloud classification, native CRUSE data validation, exact public snapshot provenance, and numbered-scene selection.
 
 Browser verification on the latest local implementation:
 
@@ -179,3 +179,8 @@ For official interoperability validation see the [Cognizant conformance guide](h
 - [Project NANDA](https://projectnanda.org/) · [A2A specification](https://a2a-protocol.org/latest/specification/) for research context, not claims of implemented protocols.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [runtime/LICENSE.txt](runtime/LICENSE.txt) for upstream attribution and terms. No new permissive license is granted for original SceneRelay code by this README.
+
+## Earth Change Lab — R6 release candidate
+The new native local CRUSE comparison flow reviews a public Indian city/point, two exact dates, index and 1/3/5 km square. The user explicitly approves the grid before bounded public Sentinel-2 Collection 1 L2A catalogue and range reads. The runtime requires same tile, calibrated native 10 m B02/B03/B04/B08, 20 m SCL nearest alignment and common valid mask. Real imagery, shared contrast, continuous index change, swipe, coverage and evidence links are computed without an LLM generating pixels. NDWI>0 and NDVI>0.3 are illustrative thresholds, not physical change or area classifications. Coverage and strict 24 MiB requested range cap can refuse any comparison, especially 3/5 km. The recorded exact Kankaria sample is explicitly marked and works without a model or remote source. SEN2SR matched visual estimates for four captured scenes only; not validated 2.5 m imagery or analysis inputs. Contains modified Copernicus Sentinel data 2026 and relevant selected acquisition years.
+
+The public benchmark panel is descriptive aggregate evidence from DLR S1S2-Water (Wieland et al., CC BY 4.0; training split non-flood, L1C) and Radiant Earth LandCoverNet Asia v1.0 (CC BY 4.0; annual human-reviewed RF-assisted labels; actual calibrated C1 L2A comparison). Exact confusion counts disclose failure cases and reference limitations. No raw research archives, private screenshots, model weights or local annual worker are included. TESSERA annual local research is not deployed and no local service probe is made. See source references in the benchmark panel; the historical signed Agent Customs receipt does not cover this new network version.

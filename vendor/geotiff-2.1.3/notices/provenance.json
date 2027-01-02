@@ -1,0 +1,108 @@
+{
+  "source": "GeoTIFF.js 2.1.3 npm browser distribution, package lock at tag v2.1.3 and source-map module paths",
+  "bundle_sha256": "cb5c9731bfee1f8bff1728e54e4436ada81ea3258b178a3d6603c61b58d99e6c",
+  "packages": [
+    {
+      "package": "geotiff",
+      "version": "2.1.3",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/geotiff/-/geotiff-2.1.3.tgz",
+      "integrity": "sha512-PT6uoF5a1+kbC3tHmZSUsLHBp2QJlHasxxxxPW47QIY1VBKpFB+FcDvX+MxER6UzgLQZ0xDzJ9s48B9JbOCTqA==",
+      "notices": {
+        "geotiff-2.1.3/LICENSE": "da0811089f254e909f69f75fa496ca97e5167a8eaa945d9a6bffdd8499b47a49"
+      }
+    },
+    {
+      "package": "@babel/runtime",
+      "version": "7.15.4",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.15.4.tgz",
+      "integrity": "sha512-99catp6bHCaxr4sJ/DbTGgHS4+Rs2RVd2g7iOap6SLGPDknRK9ztKNsE/Fg6QhSeh1FGE5f6gHGQmvvn3I3xhw==",
+      "notices": {
+        "babel-runtime-7.15.4/LICENSE": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+      }
+    },
+    {
+      "package": "@petamoriken/float16",
+      "version": "3.4.7",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/@petamoriken/float16/-/float16-3.4.7.tgz",
+      "integrity": "sha512-Mir0MAKxg5v6BUIg9SI5VAyrIa/3uptf7aPyvPhHNh0RMYMevrWbaLrsVSZ1f92C39hWd8v7GrjvvOT+WG5VUQ==",
+      "notices": {
+        "petamoriken-float16-3.4.7/LICENSE": "d85021fc94650f85022da6fc195bd29c9e481de378e45435ff67830f5ea20af2"
+      }
+    },
+    {
+      "package": "lerc",
+      "version": "3.0.0",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/lerc/-/lerc-3.0.0.tgz",
+      "integrity": "sha512-Rm4J/WaHhRa93nCN2mwWDZFoRVF18G1f47C+kvQWyHGEZxFpTUi73p7lMVSAndyxGt6lJ2/CFbOcf9ra5p8aww==",
+      "notices": {
+        "lerc-3.0.0/SOURCE-NOTICE.txt": "05d17c2ca5bdb8f5d2ffffc280c17e7d0037d85bb5882dad35a66ed657c122d5",
+        "lerc-3.0.0/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "package": "pako",
+      "version": "2.0.4",
+      "license": "(MIT AND Zlib)",
+      "tarball": "https://registry.npmjs.org/pako/-/pako-2.0.4.tgz",
+      "integrity": "sha512-v8tweI900AUkZN6heMU/4Uy4cXRc2AYNRggVmTR+dEncawDJgCdLMximOVA2p4qO57WMynangsfGRb5WD6L1Bg==",
+      "notices": {
+        "pako-2.0.4/LICENSE": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+        "pako-2.0.4/ZLIB-SOURCE-NOTICE.txt": "170d7d544d380b38d5f76ab5eda29475b44ef537f4564163d6d9bece85c51c13"
+      }
+    },
+    {
+      "package": "quick-lru",
+      "version": "6.1.1",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/quick-lru/-/quick-lru-6.1.1.tgz",
+      "integrity": "sha512-S27GBT+F0NTRiehtbrgaSE1idUAJ5bX8dPAQTdylEyNlrdcH5X4Lz7Edz3DYzecbsCluD5zO8ZNEe04z3D3u6Q==",
+      "notices": {
+        "quick-lru-6.1.1/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      }
+    },
+    {
+      "package": "regenerator-runtime",
+      "version": "0.13.9",
+      "license": "MIT",
+      "tarball": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.9.tgz",
+      "integrity": "sha512-p3VT+cOEgxFsRRA9X4lkI1E+k2/CtnKtU4gcxyaCUreilL/vqI6CdZ3wxVUx3UOUg+gnUOQQcRI7BmSI656MYA==",
+      "notices": {
+        "regenerator-runtime-0.13.9/LICENSE": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+      }
+    },
+    {
+      "package": "web-worker",
+      "version": "1.2.0",
+      "license": "Apache-2.0",
+      "tarball": "https://registry.npmjs.org/web-worker/-/web-worker-1.2.0.tgz",
+      "integrity": "sha512-PgF341avzqyx60neE9DD+XS26MMNMoUQRz9NOZwW32nPQrF6p77f1htcnjBSEV8BGMKZ16choqUG4hyI0Hx7mA==",
+      "notices": {
+        "web-worker-1.2.0/LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+      }
+    },
+    {
+      "package": "xml-utils",
+      "version": "1.0.2",
+      "license": "CC0-1.0",
+      "tarball": "https://registry.npmjs.org/xml-utils/-/xml-utils-1.0.2.tgz",
+      "integrity": "sha512-rEn0FvKi+YGjv9omf22oAf+0d6Ly/sgJ/CUufU/nOzS7SRLmgwSujrewc03KojXxt+aPaTRpm593TgehtUBMSQ==",
+      "notices": {
+        "xml-utils-1.0.2/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    },
+    {
+      "package": "zstddec",
+      "version": "0.1.0",
+      "license": "MIT AND BSD-3-Clause",
+      "tarball": "https://registry.npmjs.org/zstddec/-/zstddec-0.1.0.tgz",
+      "integrity": "sha512-w2NTI8+3l3eeltKAdK8QpiLo/flRAr2p8AGeakfMZOXBxOg9HIu4LVDxBi81sYgVhFhdJjv1OrB5ssI8uFPoLg==",
+      "notices": {
+        "zstddec-0.1.0/LICENSE": "8d078b49fc02bd63c1beaf4ddc629a8b48e4ba6a435415408c8209e2a5c3aacf"
+      }
+    }
+  ]
+}

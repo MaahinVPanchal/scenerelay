@@ -1,0 +1,4 @@
+# Preserve exact hashed native sample, preview manifest, and decoder bytes.
+earth-change/kankaria-recorded.json -text
+earth-change/sr-preview/benchmark-evidence.json -text
+vendor/geotiff-2.1.3/geotiff.js -text

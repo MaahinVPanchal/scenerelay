@@ -1,0 +1,3 @@
+import {renderBenchmark} from './benchmark.js';
+const target=document.getElementById('earth-benchmark-results');
+if(target){try{const r=await fetch(new URL('./benchmark-evidence.json',import.meta.url),{credentials:'omit',redirect:'error',cache:'no-store'});if(!r.ok)throw Error('Evidence not available');const data=await r.json();if(data.schema!==1)throw Error('Unsupported benchmark evidence');renderBenchmark(target,data)}catch(e){target.textContent='Benchmark evidence unavailable. No result inferred.'}}

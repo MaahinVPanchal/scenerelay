@@ -1,3 +1,5 @@
+// Modified by SceneRelay, January 2027; see THIRD_PARTY_NOTICES.md for upstream provenance.
+import {wantsEarthChange} from "../earth-change/core.js";
 // Changed by agentic-web. See README.md in this folder for what changed.
 // engine.js — top-level orchestration: load a published network from an origin,
 // compile it (HOCON -> filter chain -> validate -> AgentNetwork), and run it. Owns
@@ -599,7 +601,7 @@ export class Engine {
     return stream;
   }
 
-  async runTurn(userText, { slyData, interaction, _streamToken, _turnControl } = {}) {
+  async runTurn(userText, { slyData, interaction, earthChangeOnly = false, _streamToken, _turnControl } = {}) {
     if (!this.top) await this.loadTop();
     const runSpan = this.trace.start("run", { origin: hostOf(this.top.base), input: userText, streamToken: _streamToken });
     _turnControl?.attach(this.trace, runSpan);
@@ -629,6 +631,7 @@ export class Engine {
         turnControl: _turnControl,
         composition,
       });
+      if ((earthChangeOnly || wantsEarthChange(userText, interaction)) && this.top.network.name === "scene_network") ctx.earthChangeOnly = true;
       const message = interactionMessage(userText, interaction);
       const result = await runAgent(ctx, this.top.network.findFrontMan(), message, runSpan, ctx_chain(ctx, this.top));
       _turnControl?.close();

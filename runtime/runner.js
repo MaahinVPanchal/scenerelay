@@ -1,3 +1,4 @@
+import {guardModelComparison} from "../earth-change/core.js";
 // Modified by SceneRelay, January 2027; see THIRD_PARTY_NOTICES.md for upstream provenance.
 import {snapshotQuestion,thresholdFromText,snapshotReply} from "../inventory.js";
 // runner.js — the AgentRunner intrinsic.
@@ -280,6 +281,7 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
   const toolSchemas = [];
   const actions = siteActions(ctx, network);
   for (const ref of spec.tools || []) {
+    if (ctx.earthChangeOnly && ctx.isTop && ref !== "website_prepare_earth_change") continue;
     const c = network.classifyTool(ref);
     if (c.kind === "missing") continue;
 
@@ -366,7 +368,7 @@ export async function buildToolTable(ctx, spec, chain, parentSpan) {
       toolSchemas.push(schemaFor(name, { description: action.description, parameters: action.inputSchema }));
     }
   }
-  if (network.config?.cruse) {
+  if (network.config?.cruse && !ctx.earthChangeOnly) {
     toolByName.set("render_cruse", { kind: "presentation", parallelSafe: false });
     toolSchemas.push(schemaFor("render_cruse", {
       description: "Create the CRUSE widgets for this response. Use this to show a consolidated form when several answers are needed, or a table, choice, report or other supported component. Widgets are preserved even if your final answer is plain text. This collects input or presents information; it does not execute website operations.",
@@ -797,7 +799,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
 
   try {
     const { toolByName, toolSchemas } = await buildToolTable(ctx, spec, chain, agentSpan);
-    const snapshotAsk=ctx.isTop && network.name==="scene_network" && agentName===ctx.frontMan && snapshotQuestion(userText);
+    const snapshotAsk=!ctx.earthChangeOnly && ctx.isTop && network.name==="scene_network" && agentName===ctx.frontMan && snapshotQuestion(userText);
     const snapshotName="website_list_snapshot_observations";
     const availableSchemas=snapshotAsk?toolSchemas.filter(x=>x.function?.name===snapshotName):toolSchemas;
 
@@ -857,6 +859,7 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
       }
       // Tool arguments returned by an upstream model are untrusted strings. Never
       // replay malformed JSON into another model request or dispatch it as a tool.
+      if(ctx.earthChangeOnly && res.toolCalls.length!==1){finalText="The model did not propose exactly one local comparison action. Review the requested local form instead.";trace.note("earth_comparison_guard",{parent:agentSpan,origin,status:"blocked-multiple-before-dispatch"});answered=true;break;}
       const calls = res.toolCalls.map((tc) => {
         let args = {}, invalid = false;
         try { args = tc.function.arguments ? JSON.parse(tc.function.arguments) : {};
@@ -866,18 +869,21 @@ export async function runAgentManual(ctx, agentName, userText, parentSpan, chain
         const fingerprint = tc.function.name + ":" + JSON.stringify(stable(args)) + ":" + (invalid ? "invalid" : "valid");
         const repeated = boundedScene && seenCalls.has(fingerprint);
         if(boundedScene)seenCalls.add(fingerprint);
-        return { id: tc.id, name: tc.function.name, args, invalid, repeated, entry: toolByName.get(tc.function.name) };
+        let intentMismatch=null;if(ctx.earthChangeOnly&&!invalid&&!repeated){try{if(tc.function.name!=="website_prepare_earth_change")throw Error("Unexpected comparison tool");guardModelComparison(userText,args);}catch(e){intentMismatch=e.message;}}
+        return { id: tc.id, name: tc.function.name, args, invalid, repeated, intentMismatch, entry: toolByName.get(tc.function.name) };
       });
       const cleanCalls = res.toolCalls.map((tc,i) => ({...tc,function:{...tc.function,arguments:JSON.stringify(calls[i].args)}}));
       messages.push({ role: "assistant", content: res.content || null, tool_calls: cleanCalls });
       for (const call of calls.filter(c => c.invalid)) trace.note("invalid_tool_arguments", {parent:agentSpan,origin,tool:call.name,reason:"Malformed JSON blocked before execution; no raw arguments replayed"});
       for(const call of calls.filter(c=>c.repeated)) trace.note("repeated_tool_blocked",{parent:agentSpan,origin,tool:call.name,status:"blocked-before-dispatch"});
-      const successful = await executeToolCalls(ctx, calls.filter(c => !c.invalid && !c.repeated), agentSpan, chain);
+      if(ctx.earthChangeOnly&&calls.some(c=>c.intentMismatch)){trace.note("earth_comparison_guard",{parent:agentSpan,origin,status:"blocked-contradictory-before-dispatch"});finalText="The model proposed a conflicting comparison. No comparison action was executed; review your requested scope in the local form.";answered=true;break;}
+      const successful = await executeToolCalls(ctx, calls.filter(c => !c.invalid && !c.repeated&&!c.intentMismatch), agentSpan, chain);
       const toolResults = calls.map(c => c.invalid ? {...c,content:JSON.stringify({status:"failed",error:"Invalid JSON object arguments. Retry this tool with exactly one valid JSON object; no tool action was executed."})} : c.repeated ? {...c,content:JSON.stringify({status:"blocked",error:"Identical tool request already attempted; use existing result or finish."})} : successful.find(r=>r.id===c.id));
       for (const result of toolResults) {
         messages.push({ role: "tool", tool_call_id: result.id, name: result.name, content: result.content });
         trace.note("tool_result", { parent: agentSpan, origin, tool: result.name, preview: result.content.slice(0, 200), type: ChatMessageType.AGENT_TOOL_RESULT });
       }
+      if(ctx.earthChangeOnly&&successful.some(r=>r.name==="website_prepare_earth_change"&&!r.error&&r.content.includes('"status":"succeeded"'))){finalText="The matching comparison draft is staged locally. Review the location, dates, index and width before approving public reads.";answered=true;break;}
       if(boundedScene){
         if(ctx.presentationOutput?.presentation){finalText="Here is the interactive form. Review the fields and submit them to stage a local draft; no catalog lookup is implied.";answered=true;break;}
         const staged = successful.find(r=>["website_prepare_city_search","website_prepare_observation_scope"].includes(r.name)&&!r.error&&r.content.includes('"status":"succeeded"'));

@@ -12,7 +12,8 @@
       "sample_queries": [
         "Do you have cloud-free satellite observations for Ahmedabad?",
         "Help me plan a satellite observation for a new public city. Show an interactive form.",
-        "Find suitable satellite observations for the reviewed city and date range."
+        "Find suitable satellite observations for the reviewed city and date range.",
+        "Compare satellite images around Ahmedabad on December 2 and December 27, 2026."
       ]
     }
   ],
@@ -71,7 +72,9 @@
       "prepare_city_search",
       "prepare_observation_scope",
       "search_scene_metadata",
-      "query_public_scene_metadata"
+      "query_public_scene_metadata",
+      "prepare_earth_change",
+      "get_earth_change_result"
     ]
   }
 }

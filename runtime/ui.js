@@ -2,6 +2,9 @@
 import {snapshotQuestion,thresholdFromText,listSnapshotObservations,snapshotReply,resolveSnapshotChoice,createSnapshotPlan,stageSnapshotPlan,clearSnapshotOffer} from "../inventory.js";
 import { wantsSceneIntake, sceneIntakePresentation, submitSceneIntake, SCENE_INTAKE_ID } from "../scene-intake.js";
 import { bindingError, sameBinding, canonicalRouter } from "../provider-binding.js";
+import {wantsAnnual,annualIntent} from "../earth-change/annual.js";
+import {verifyEarthBuild} from "../earth-change/build-version.js";
+import {CHANGE_ID,changePresentation,wantsEarthChange,stageEarthChange,getEarthRevision,getEarthDraft,comparisonIntent,beginComparisonIntake} from "../earth-change/core.js";
 // ui.js — the themeable chat + execution-trace inspector.
 // Changed by agentic-web. See README.md in this folder for what changed.
 //
@@ -530,6 +533,22 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   }
 
   const msgs = root.querySelector("#ns-msgs");
+  // Present deterministic analysis evidence directly in chat, not as model-generated pixels.
+  window.addEventListener('earth-change-complete', ({detail:d})=>{
+    if (!d || !d.metrics || !d.scenes || !d.scope) return;
+    const m=d.metrics, mode=d.mode==='live'?'Live public data':'Recorded sample replay (not live)',analysis=m.analysis||'NDWI',cutoff=m.cutoff??0;
+    const text=m.adequate ? `${mode}: ${d.scope.region}, ${d.scope.firstDate} to ${d.scope.secondDate}. ${m.commonValid.toLocaleString()} common-valid pixels; ${analysis} > ${cutoff}: ${m.positiveFirst.toLocaleString()} to ${m.positiveSecond.toLocaleString()}. ${m.crossedAbove} crossed above and ${m.crossedBelow} below ${cutoff}; mean ${analysis} delta ${m.meanDelta.toFixed(5)}. This is an illustrative spectral threshold comparison, not a measurement of area, land cover or flood.` : `${mode}: ${d.scope.region}, ${d.scope.firstDate} to ${d.scope.secondDate}. Insufficient common-valid coverage (${(100*m.commonFraction).toFixed(2)}%); threshold counts withheld.`;
+    const bubble=addBubble(msgs,'bot',text);
+    const side=m.gridShape?.[0]??100;const grid=document.createElement('div');grid.className='earth-chat-thumbs';
+    for(const [label,pixels] of [['Before '+d.scope.firstDate,d.rgbA],['After '+d.scope.secondDate,d.rgbB],[analysis+' threshold crossings',d.change]]) {
+      if(!(pixels instanceof Uint8ClampedArray)||![100,300,500].includes(side)||pixels.length!==side*side*4)continue;
+      const fig=document.createElement('figure'),can=document.createElement('canvas'),caption=document.createElement('figcaption');can.width=side;can.height=side;can.setAttribute('role','img');can.setAttribute('aria-label',label);can.getContext('2d').putImageData(new ImageData(pixels,side,side),0,0);caption.textContent=label;fig.append(can,caption);grid.append(fig);
+    }
+    bubble.append(grid);const displayInfo=document.createElement('p');displayInfo.textContent=`${side}×${side} actual 10 m native samples. Shared reflectance display bounds ${d.display?.sharedLow?.toFixed(3)??'unknown'}–${d.display?.sharedHigh?.toFixed(3)??'unknown'}, same gamma ${d.display?.gamma??'unknown'} both dates; visualization only.`;bubble.append(displayInfo);
+    const revision=getEarthRevision();const sourceLinks=document.createElement('div');sourceLinks.className='earth-chat-sources';for(const scene of d.scenes){if(typeof scene.stacItem!=='string'||!scene.stacItem.startsWith('https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/'))continue;const a=document.createElement('a');a.href=scene.stacItem;a.target='_blank';a.rel='noopener noreferrer';a.textContent=scene.id;sourceLinks.append(a,document.createElement('br'));}bubble.append(sourceLinks);
+    const link=document.createElement('a');link.href='#earth-change-output';link.textContent='View comparison, legend and source evidence';link.className='earth-chat-result-link';link.addEventListener('click',e=>{if(revision!==getEarthRevision()||document.getElementById('earth-change-output')?.hidden){e.preventDefault();link.textContent='This result was superseded. Original source items remain linked above.';}});bubble.append(link);msgs.scrollTop=msgs.scrollHeight;
+  });
+  window.addEventListener('earth-annual-complete',({detail:d})=>{const b=addBubble(msgs,'bot',`${d.mode==='live'?'Live local public read':'Recorded public capture'} · TESSERA annual embedding comparison, ${d.site} (${d.widthKm} km) 2024/2025: ${d.count.toLocaleString()} / ${d.total.toLocaleString()} common qualified samples. ${d.mean===null?'Insufficient quality; aggregate withheld.':`Mean cosine distance ${d.mean.toFixed(5)}, median ${d.median.toFixed(5)}.`} This is annual learned dissimilarity, not measured physical change or December 2026 imagery.`);const a=document.createElement('a');a.href='#earth-annual-lab';a.textContent='View annual map, quality and sources';a.className='earth-chat-result-link';b.append(a);});
   const rows = root.querySelector("#ns-rows");
   const nodesEl = root.querySelector("#ns-nodes");
   const input = root.querySelector("#ns-input");
@@ -680,8 +699,19 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         trace.note("snapshot_plan_confirmed",{status:"local-plan-only",sceneId:receipt.record.id,receiptId:receipt.receiptId,noExternalRequest:true});return true;
       } catch(error){addBubble(msgs,"bot",error.message);return false;}
     }
-    const isSnapshotAsk = isScene && !interaction && snapshotQuestion(text);
-    if (isScene && !interaction && !isSnapshotAsk && !wantsSceneIntake(text,interaction)) {
+    if(isScene&&wantsAnnual(text,interaction)){clearSnapshotOffer();input.value='';addBubble(msgs,'user',text);const bubble=addBubble(msgs,'bot','TESSERA annual embedding comparisons are a local research feature, not deployed here. No annual source or model request was sent. Use the optical comparison for actual dated Sentinel-2 observations.');const a=document.createElement('a');a.href='#earth-annual-lab';a.textContent='Annual research status';a.className='earth-chat-result-link';bubble.append(a);return true;}
+    const isChangeAsk=isScene&&wantsEarthChange(text,interaction);
+    const isChangeForm=isScene&&interaction?.componentId===CHANGE_ID&&interaction.kind==='form';
+    if((isChangeAsk||isChangeForm)&&!await verifyEarthBuild()){addBubble(msgs,'bot','A newer research build is available or cannot be verified. Refresh this same tab (Ctrl+F5) before starting or staging a comparison; no model, catalog or pixel read was sent.');return false;}
+    const changeIntent=isChangeAsk?comparisonIntent(text):null;
+    if(isChangeAsk){clearSnapshotOffer();beginComparisonIntake();}
+    const presentChangeFallback=(reason,turn='earth-change-fallback')=>{addBubble(msgs,'bot',reason+' Your explicit location, dates, spectral index and supported width are retained in this editable review. No catalog or pixel read has happened.');const w=renderPresentation(msgs,changePresentation(changeIntent.draft,changeIntent),runUserTurn,turn);if(!w)addBubble(msgs,'bot','The interactive form could not be rendered. Use the direct Earth Change Lab fields and review the exact scope; no data has been sent.');trace.note('earth_change_intake',{status:'site-authored-fallback',noExternalRequest:true});return !!w;};
+    if(isScene&&interaction?.componentId===CHANGE_ID&&interaction.kind==='form'){
+      try{stageEarthChange(interaction.values);addBubble(msgs,'user',text);addBubble(msgs,'bot','Comparison staged locally. Review the exact public square and dates in Earth Change Lab, then approve the catalog and bounded raster reads. No requests sent.');trace.note('earth_change_staged',{status:'staged-local',noExternalRequest:true});document.querySelector('#earth-change-lab')?.scrollIntoView({block:'start'});return true;}catch(e){addBubble(msgs,'bot',e.message);return false;}
+    }
+    if(isChangeAsk&&(!engine.byokKey||changeIntent.issues.length)){input.value='';addBubble(msgs,'user',text);return presentChangeFallback(changeIntent.issues.length?'Resolve the requested fields before proceeding.':'Review the public comparison without a provider key.','earth-change-local');}
+    const isSnapshotAsk = isScene && !isChangeAsk && !interaction && snapshotQuestion(text);
+    if (isScene && !interaction && !isChangeAsk && !isSnapshotAsk && !wantsSceneIntake(text,interaction)) {
       const selection=resolveSnapshotChoice(text);
       if(selection){
         input.value="";addBubble(msgs,"user",text);
@@ -705,7 +735,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         return true;
       } catch(error) { addBubble(msgs,"bot",error.message); return false; }
     }
-    if (isScene && !isSnapshotAsk && wantsSceneIntake(text,interaction)) {
+    if (isScene && !isChangeAsk && !isSnapshotAsk && wantsSceneIntake(text,interaction)) {
       clearSnapshotOffer();
       input.value = "";
       addBubble(msgs,"user",text);
@@ -715,12 +745,13 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       trace.note("scene_local_intake", {status:"rendered",kind:"site-authored-cruse",noExternalRequest:true});
       return true;
     }
-    if (!await validateConfiguredModel()) return false;
+    if (!await validateConfiguredModel()) {if(isChangeAsk){input.value='';addBubble(msgs,'user',text);return presentChangeFallback('The configured AI model is not ready. This review works without a model.');}return false;}
     input.value = "";
     addBubble(msgs, "user", text);
     currentBot = null;
     // The engine adds the private context it keeps for this chat.
-    const stream = engine.streamTurn(text, { interaction });
+    const earthRevisionBefore=getEarthRevision();
+    const stream = engine.streamTurn(text, { interaction, earthChangeOnly:isChangeAsk });
     activeTurnStream = stream;
     setTurnInputState(true);
     try {
@@ -737,12 +768,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       if (!currentBot) currentBot = addBubble(msgs, "bot", clean);
       renderMarkdown(currentBot, clean);
       if (!clean) currentBot.remove();
-      renderPresentation(msgs, result.presentation, runUserTurn, result.turnId);
+      if(isChangeAsk){
+        const staged=getEarthRevision()!==earthRevisionBefore;
+        if(!staged){currentBot?.remove();presentChangeFallback('The model did not stage a matching comparison. Here is the local reviewed form instead.','earth-change-reviewed');}else{const draft=getEarthDraft();currentBot.textContent=`Native model tool staged the matching local draft: ${draft.region}, ${draft.firstDate} to ${draft.secondDate}, ${draft.analysis}, ${draft.widthKm??1} km square. Review or edit below before any public read.`;const widget=renderPresentation(msgs,changePresentation(draft,changeIntent),runUserTurn,'earth-change-reviewed');if(!widget)addBubble(msgs,'bot','The interactive form could not render. Use the staged Earth Change Lab fields below; no public read has happened.');trace.note('earth_change_intake',{status:'native-tool-staged-cruse',noExternalRequest:true});}
+      }else renderPresentation(msgs, result.presentation, runUserTurn, result.turnId);
       renderPrivateNote(msgs, result.privateData);
       requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
     } catch (err) {
       turnStatusController.clear();
       addBubble(msgs, "bot", "⚠️ " + err.message);
+      if(isChangeAsk){presentChangeFallback('The model turn could not finish. Review this local comparison form instead.','earth-change-error-fallback');}
     } finally {
       turnStatusController.clear();
       if (activeTurnStream === stream) activeTurnStream = null;

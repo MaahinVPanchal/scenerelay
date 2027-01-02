@@ -6,9 +6,10 @@ export const PEER_BASE="https://ngominhtam1998.github.io/quakeshield-desk";
 export const PEER_NAME="quakeshield_desk", PEER_URL=PEER_BASE+"/"+PEER_NAME, ACTION="get_air_wildfire_aqi", BRIDGE=PEER_BASE+"/bridge/action-bridge.html";
 let guard;
 export function getGuard(){if(!guard)throw Error("Agent Customs is not ready; no partner contacted.");return guard;}
-export function scopeTicket(scope=getApproved()){
- if(!scope||!Number.isFinite(scope.peerCoordinates?.lat)||!Number.isFinite(scope.peerCoordinates?.lon))throw Error("Review and approve a public research scope first; no peer contacted.");
- return {snapshot:JSON.stringify(scope),coordinates:{lat:scope.peerCoordinates.lat,lon:scope.peerCoordinates.lon},used:false};
+export function scopeTicket(scope=getApproved(),readCurrent=getApproved){
+ if(!scope||typeof readCurrent!=="function"||JSON.stringify(readCurrent())!==JSON.stringify(scope)||!Number.isFinite(scope.peerCoordinates?.lat)||!Number.isFinite(scope.peerCoordinates?.lon))throw Error("Review and approve a public research scope first; no peer contacted.");
+ formatScenePeerRequest(scope.peerCoordinates);
+ return Object.defineProperties({used:false},{snapshot:{value:JSON.stringify(scope),enumerable:true},coordinates:{value:Object.freeze({lat:scope.peerCoordinates.lat,lon:scope.peerCoordinates.lon}),enumerable:true},readCurrent:{value:readCurrent}});
 }
 // The consent card displays at most 140 characters. Never send hidden text.
 export const PEER_REQUEST_MAX_LENGTH=140;
@@ -19,7 +20,7 @@ export function formatScenePeerRequest(coordinates){
  if(text.length>PEER_REQUEST_MAX_LENGTH)throw Error("Partner request exceeds consent-card limit; no peer contacted.");
  return text;
 }
-export function assertCurrent(ticket){if(!ticket||JSON.stringify(getApproved())!==ticket.snapshot)throw Error("Research scope changed; no peer read sent. Review the new scope.");}
+export function assertCurrent(ticket){if(!ticket||typeof ticket.readCurrent!=="function"||JSON.stringify(ticket.readCurrent())!==ticket.snapshot)throw Error("Research scope changed; no peer read sent. Review the new scope.");}
 export function assertAction(payload,ticket){
  assertCurrent(ticket);const a=payload?.args;
  if(payload?.name!==ACTION||!a||Object.keys(a).sort().join(",")!=="lat,lon"||a.lat!==ticket.coordinates.lat||a.lon!==ticket.coordinates.lon||Object.keys(payload.slyData||{}).length||ticket.used)throw Error("SceneRelay permits one read of the exact reviewed coarse coordinates only; no private context or writes.");
