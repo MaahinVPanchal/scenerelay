@@ -5,6 +5,6 @@
   "engines": {"node": ">=22"},
   "scripts": {
     "start": "node serve.mjs 8094",
-    "test": "node --test test.mjs customs-test.mjs"
+    "test": "node --test test.mjs customs-test.mjs earth-change/test.mjs earth-change/grid-test.mjs earth-change/peer-context-test.mjs earth-change/compare-view-test.mjs earth-change/sr-test.mjs earth-change/reflectance-display-test.mjs earth-change/intent-regression-test.mjs earth-change/benchmark-test.mjs"
   }
 }

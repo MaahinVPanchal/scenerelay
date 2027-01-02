@@ -1,0 +1,82 @@
+.earth-change-lab .earth-kicker{display:inline-block;letter-spacing:.1em;font-size:12px;font-weight:700;color:#38645a;margin-bottom:6px}.earth-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:20px 0}.earth-fields label{font-weight:650;min-width:0}.earth-fields input,.earth-fields select{width:100%;height:42px;padding:7px;border:1px solid #bec9c5;border-radius:6px;background:#fff;color:#182d39;font:inherit}.earth-review{background:#edf5f0;border:1px solid #b7cfbc;border-radius:9px;padding:14px;overflow-wrap:anywhere}.earth-change-lab #earth-change-output{background:transparent!important;border:0;padding:8px 0!important}.earth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.earth-grid figure{margin:0;background:#17212b;color:#fff;padding:12px;border-radius:8px;min-width:0}.earth-grid canvas{image-rendering:pixelated;width:100%;height:auto;aspect-ratio:1;display:block;background:#84919a}.earth-grid figcaption{font-weight:650;font-size:15px;margin-bottom:8px}.earth-grid time{font-size:12px;display:block;color:#bdccd0}.earth-legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;font-size:14px}.earth-legend span{display:flex;gap:5px;align-items:center}.earth-legend i{width:14px;height:14px;border:1px solid #999}.earth-change-lab #earth-change-status{font-weight:700}.earth-change-lab #earth-change-evidence{max-height:320px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}.earth-change-lab [hidden]{display:none!important}@media(max-width:760px){.earth-fields{grid-template-columns:1fr 1fr}.earth-grid{grid-template-columns:1fr}.earth-fields label:first-child{grid-column:1/-1}}
+
+.earth-lab-link{display:inline-block;position:relative;z-index:2;font-size:16px;font-weight:700;color:#166647;text-decoration:underline;text-underline-offset:4px}
+
+#earth-change-output,[data-component-id='earth-change-intake-v1']{scroll-margin-top:75px!important}
+
+.earth-chat-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.earth-chat-thumbs figure{margin:0;min-width:0}.earth-chat-thumbs canvas{width:100%;height:auto;aspect-ratio:1;display:block;image-rendering:pixelated;border:1px solid #a2aba7}.earth-chat-thumbs figcaption{font-size:12px;line-height:1.2;overflow-wrap:anywhere;margin-top:4px}.earth-chat-result-link{display:inline-block;text-decoration:underline;color:inherit;font-weight:700}
+
+.earth-location{margin:12px 0}.earth-location #earth-change-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.earth-location #earth-change-choices a{font-size:13px}.earth-location details{margin:10px 0}.earth-chat-thumbs{max-width:720px}
+
+.earth-chat-sources{font-size:13px;margin:6px 0;overflow-wrap:anywhere}.earth-chat-sources a{color:inherit;text-decoration:underline}
+
+.earth-annual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:14px}.earth-annual-grid canvas{display:block;width:100%;height:auto;max-width:420px;image-rendering:pixelated;border:1px solid #9ba7a0;background:#888}.earth-annual-grid select{margin-bottom:8px}.earth-annual-grid a{overflow-wrap:anywhere}.earth-annual-grid p,.earth-annual-grid li{font-size:15px}#earth-annual-lab{scroll-margin-top:75px}#earth-annual-out[hidden]{display:none}@media(max-width:760px){.earth-annual-grid{grid-template-columns:1fr}}
+
+.earth-sr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.earth-sr-grid figure{margin:0;min-width:0}.earth-sr-grid img{display:block;width:100%;height:auto;max-width:400px;object-fit:contain;border:1px solid #abb5b0}.earth-sr-grid figcaption{font-size:13px;overflow-wrap:anywhere}#earth-change-sr{margin:20px 0;padding:16px;border:1px solid #bdc9c6;border-radius:8px}@media(max-width:760px){.earth-sr-grid{grid-template-columns:1fr}}
+
+.earth-display-controls{padding:14px;border:1px solid #bdc9c6;border-radius:8px;margin:12px 0}.earth-display-controls label{display:inline-flex;gap:8px;align-items:center;margin:5px 12px 5px 0}.earth-display-controls select{font:inherit;max-width:100%}.earth-display-controls p{font-size:14px;overflow-wrap:anywhere}.earth-fields{grid-template-columns:2fr 1fr 1fr 1fr 1.2fr}@media(max-width:760px){.earth-fields{grid-template-columns:1fr 1fr}.earth-display-controls label{display:flex;flex-wrap:wrap}}
+
+.earth-build-status{font-size:13px;font-weight:650;color:#166647;margin:4px 0 12px}.earth-build-status[data-current="no"]{color:#a13c18;border:1px solid #d4a48b;padding:8px;border-radius:5px}
+
+.earth-annual-choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.earth-annual-choices button{white-space:normal;text-align:left}.earth-annual-grid canvas{max-width:440px}
+
+/* R5.1 — clear labels and fields with intrinsic sizing, never hidden behind another field. */
+#earth-change-form>.earth-fields,#earth-annual-form>.earth-fields {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px 20px;
+ margin:18px 0 8px;
+}
+#earth-change-form>.earth-fields>label:first-child {grid-column:1/-1}
+#earth-change-form .earth-fields label,#earth-annual-form .earth-fields label{
+ display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:7px;
+ font-size:16px;line-height:1.35;font-weight:650;min-width:0;min-height:72px;margin:0
+}
+#earth-change-form .earth-fields input,#earth-change-form .earth-fields select,
+#earth-annual-form .earth-fields input,#earth-annual-form .earth-fields select{
+ min-width:0;max-width:100%;width:100%;box-sizing:border-box;height:46px;
+ font-size:17px;line-height:1.35;padding:8px 12px;white-space:normal
+}
+#earth-change-form .earth-fields select,#earth-annual-form .earth-fields select{padding-right:28px;text-overflow:clip}
+#earth-change-form .earth-fields input:focus-visible,#earth-annual-form .earth-fields input:focus-visible,
+#earth-change-form .earth-fields select:focus-visible,#earth-annual-form .earth-fields select:focus-visible{
+ outline:3px solid var(--scene-palette-accent,#197653);outline-offset:2px
+}
+.earth-field-hint{font-size:14px;line-height:1.5;color:#40534d;margin:0 0 16px;max-width:100%}
+#earth-change-form .earth-location .earth-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:580px){
+ #earth-change-form>.earth-fields,#earth-annual-form>.earth-fields,#earth-change-form .earth-location .earth-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+ #earth-change-form>.earth-fields>label:first-child{grid-column:auto}
+ #earth-change-form .earth-fields label,#earth-annual-form .earth-fields label{min-height:0}
+ #earth-change-form .earth-fields input,#earth-change-form .earth-fields select,
+ #earth-annual-form .earth-fields input,#earth-annual-form .earth-fields select{font-size:16px}
+}
+.earth-benchmark-case{margin:18px 0;padding:18px;border:1px solid #c8d5cf;border-radius:8px;background:#fff}
+.earth-benchmark-case h3{font-size:20px;margin:0 0 10px}
+.earth-benchmark-case p{margin:8px 0}
+.earth-benchmark-scroll{overflow-x:auto;max-width:100%;margin:12px 0}
+.earth-benchmark-case table{width:100%;min-width:780px;border-collapse:collapse}
+.earth-benchmark-case th,.earth-benchmark-case td{padding:9px 8px;border-bottom:1px solid #dce4df;text-align:right;font-size:15px}
+.earth-benchmark-case th:first-child,.earth-benchmark-case td:first-child{text-align:left}
+.earth-benchmark-case a{overflow-wrap:anywhere}
+#earth-benchmark-lab{scroll-margin-top:85px}
+@media(max-width:760px){#earth-benchmark-lab{scroll-margin-top:130px}.board-nav-links{flex-wrap:wrap}}
+
+.earth-benchmark-results,.earth-benchmark-case,.earth-benchmark-scroll{min-width:0;max-width:100%}
+.earth-benchmark-case p{overflow-wrap:anywhere;word-break:normal}
+
+/* Compact mobile research and native assistant controls: no hidden horizontal fields. */
+@media(max-width:420px){
+ #scope-form .fields{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ #scope-form .fields>label{min-width:0;max-width:100%;width:100%}
+ #scope-form .fields input{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+}
+@media(max-width:480px){
+ html[data-preview-layout=true] #agent-app .ns-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+ html[data-preview-layout=true] #agent-app .ns-header .ns-title{grid-column:1;grid-row:1;min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+ html[data-preview-layout=true] #agent-app .ns-header .ns-llmbadge{grid-column:1/-1;grid-row:2;justify-self:start;min-width:0;max-width:100%;white-space:normal}
+ html[data-preview-layout=true] #agent-app .ns-header .ns-devtoggle{grid-column:2;grid-row:1;justify-self:end;width:auto;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:8px 11px;min-height:44px}
+}
+
+/* Keep consent checkbox hit area legible beside multi-line mobile labels. */
+@media(max-width:900px){
+ html[data-preview-layout=true] .check input[type=checkbox]{appearance:auto;flex:0 0 18px;min-width:18px;width:18px;min-height:18px;height:18px;max-width:18px;box-sizing:border-box;margin:3px 0 0;padding:0}
+}

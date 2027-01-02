@@ -1,0 +1,7 @@
+# R6 curated screenshots
+Original screenshots of verified local candidate/research browser workflows, not mockups or externally generated illustrations. Publicly redistributable underlying sources only. No raw study arrays, private screenshots, viewer keys, chats, or annual TESSERA images.
+- 01-kankaria-live-native-comparison.png: Actual 1 km native 10 m Sentinel-2 C1 L2A image comparison Dec 2/27 2026; contains modified Copernicus Sentinel data 2026, https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice . NDWI threshold crossing is not flood or area measurement.
+- 02-water-reference-benchmark.png: Actual local candidate benchmark UI, derived aggregated evidence, Wieland et al. (2023), S1S2-Water DOI https://doi.org/10.5281/zenodo.11278238 , CC BY 4.0. Train-split single non-flood L1C sample, not held-out.
+- 03-vegetation-reference-benchmark.png: Actual research benchmark UI with Radiant Earth Foundation (2022), LandCoverNet Asia v1.0, DOI https://doi.org/10.34911/rdnt.63fxe5 , CC BY 4.0. Annual RF-assisted human consensus, not independent field validation.
+- 04-mobile-navigation.png: actual 390px browser touch-accessible navigation, no personal info. Decorative globe source NASA Blue Marble 2015 (Amy Moran and Jesse Allen, NASA SVS, see GLOBE-SOURCE.md).
+- 05-mobile-recorded-swipe.png: actual 390px recorded no-key Kankaria replay swipe; contains modified Copernicus Sentinel data 2026 (not a new live request), same source notice as above.
