@@ -10,6 +10,15 @@ export function scopeTicket(scope=getApproved()){
  if(!scope||!Number.isFinite(scope.peerCoordinates?.lat)||!Number.isFinite(scope.peerCoordinates?.lon))throw Error("Review and approve a public research scope first; no peer contacted.");
  return {snapshot:JSON.stringify(scope),coordinates:{lat:scope.peerCoordinates.lat,lon:scope.peerCoordinates.lon},used:false};
 }
+// The consent card displays at most 140 characters. Never send hidden text.
+export const PEER_REQUEST_MAX_LENGTH=140;
+export function formatScenePeerRequest(coordinates){
+ const {lat,lon}=coordinates||{};
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180||Number(lat.toFixed(1))!==lat||Number(lon.toFixed(1))!==lon)throw Error("Only approved coarse public coordinates are permitted.");
+ const text=`Read current public air quality at lat ${lat}, lon ${lon}. Only get_air_wildfire_aqi. Return sourced facts; no advice.`;
+ if(text.length>PEER_REQUEST_MAX_LENGTH)throw Error("Partner request exceeds consent-card limit; no peer contacted.");
+ return text;
+}
 export function assertCurrent(ticket){if(!ticket||JSON.stringify(getApproved())!==ticket.snapshot)throw Error("Research scope changed; no peer read sent. Review the new scope.");}
 export function assertAction(payload,ticket){
  assertCurrent(ticket);const a=payload?.args;
@@ -48,7 +57,7 @@ export function installSceneCustoms(engine,installCustomsGuard){
  };
  // All native peer calls use the same coarse public scope as the direct route.
  let ticket=null;
- engine.scenePeerPolicy={prepare(url,source){if(url!==PEER_URL||source!==engine.top.base)throw Error("Unapproved partner hop");ticket=scopeTicket();return `Return current public air quality for latitude ${ticket.coordinates.lat}, longitude ${ticket.coordinates.lon}. Use only get_air_wildfire_aqi. Return sourced facts, no advice or requests.`;},verify(){assertCurrent(ticket);},client(){assertCurrent(ticket);return scopedBridge(ticket);}};
+ engine.scenePeerPolicy={prepare(url,source){if(url!==PEER_URL||source!==engine.top.base)throw Error("Unapproved partner hop");ticket=scopeTicket();return formatScenePeerRequest(ticket.coordinates);},verify(){assertCurrent(ticket);},client(){assertCurrent(ticket);return scopedBridge(ticket);}};
  engine.resolveMcp=async()=>{throw Error("External MCP is not enabled in SceneRelay.");};
  const oldResolve=engine.resolveRemote.bind(engine);
  engine.resolveRemote=async(ref,...args)=>{if(!engine.__agentCustoms)throw Error("Agent Customs is not installed; partner blocked.");if(ref!==PEER_URL)throw Error("Unapproved peer address");engine.scenePeerPolicy.verify();engine.registry.cache.clear();engine.actions.remoteLoads?.clear();for(const [id,e] of engine.actions.entries)if(e.base===PEER_BASE)engine.actions.entries.delete(id);return oldResolve(ref,...args);};

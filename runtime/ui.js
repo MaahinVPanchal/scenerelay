@@ -1042,6 +1042,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // Each partner's name by host, from its consent card, for the window prompt below.
   const peerLabels = new Map();
   engine.onConsent = (info) => new Promise((resolve) => {
+    // Defense in depth for SceneRelay: never show a partial network request.
+    if (engine.scenePeerPolicy && info.kind === "network" &&
+        (typeof info.requestText !== "string" || !info.requestText.trim() || info.requestText.length > 140)) {
+      resolve("decline");
+      return;
+    }
     peerLabels.set(info.peerOrigin, info.peerLabel);
     statusEl.classList.remove("busy");
     statusText.textContent = `Waiting for your OK to contact ${info.peerLabel}…`;
@@ -1052,7 +1058,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     el.innerHTML = trustedHtml(
       `<div class="ns-consent-title">🔗 Contact <b>${escapeHtml(info.peerLabel)}</b> on your behalf?</div>` +
       `<div class="ns-consent-sub">${escapeHtml(info.peerOrigin)}${tokens ? " · est. " + escapeHtml(tokens) + escapeHtml(cost) : ""}</div>` +
-      (info.requestText ? `<div class="ns-consent-req">“${escapeHtml(info.requestText.slice(0, 140))}”</div>` : "") +
+      (info.requestText ? `<div class="ns-consent-req">“${escapeHtml(engine.scenePeerPolicy && info.kind === "network" ? info.requestText : info.requestText.slice(0, 140))}”</div>` : "") +
       `<div class="ns-consent-actions">` +
         `<button data-d="allow">Allow</button>` +
         (!engine.scenePeerPolicy || info.kind !== "network" ? `<button data-d="always">Always allow</button>` : "") +

@@ -644,6 +644,10 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
 
   if (entry.kind === "remote") {
     const requestText = ctx.scenePeerPolicy ? ctx.scenePeerPolicy.prepare(entry.url, ctx.baseOrigin) : argsToText(args);
+    // Reject rather than truncate: consent must cover the exact dispatched text.
+    if (ctx.scenePeerPolicy && (typeof requestText !== "string" || !requestText.trim() || requestText.length > 140)) {
+      throw Error("SceneRelay partner request exceeds the consent-card boundary; no peer contacted.");
+    }
     const host = hostOfUrl(entry.url);
     const parsed = parseExternalAgent(entry.url, ctx.baseOrigin);
     const budgetKey = `${parsed.origin}::${parsed.agentName}`;
@@ -673,7 +677,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
         releaseRemoteBudget(ctx.composition, budgetKey);
         throw err;
       }
-      if (decision === "decline") {
+      if (decision === "decline" || (ctx.scenePeerPolicy && decision !== "allow")) {
         releaseRemoteBudget(ctx.composition, budgetKey);
         ctx.trace.note("consent", { parent: parentSpan, origin: ctx.displayOrigin, peerOrigin: host, decision: "declined" });
         return `The user declined to contact ${host}. Proceed without it and note that to the user.`;
