@@ -1,0 +1,5 @@
+// Compare the currently loaded module with the server's uncached build marker.
+export const EARTH_BUILD='earth-change-public-release-r6';
+export async function checkEarthBuild(fetcher=globalThis.fetch){try{const r=await fetcher(new URL('./build-version.json',import.meta.url),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('Build check failed');const j=await r.json();return j.version===EARTH_BUILD;}catch{return false;}}
+export async function verifyEarthBuild(){const current=await checkEarthBuild(),el=typeof document!=='undefined'?document.getElementById('earth-build-status'):null;if(el){el.textContent=current?'Research intake R6 · current build · editable width/index review':'Research build changed or is unavailable. Refresh this same tab (Ctrl+F5) before comparing. Your saved browser provider setup stays in this origin.';el.dataset.current=current?'yes':'no';}return current;}
+if(typeof window!=='undefined'){window.addEventListener('focus',()=>{void verifyEarthBuild()});void verifyEarthBuild();}

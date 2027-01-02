@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "scope": "Small descriptive research pilots, fixed thresholds; no held-out independent change detection validation.",
+  "pilots": [
+    {
+      "title": "Manual water mask agreement · S1S2-Water",
+      "method": "Fixed NDWI > 0, original 10 m Sentinel-2 L1C TOA B03/B08. Three preselected non-overlapping 512×512 windows within one image. Hand-valid mask excludes cloud, shadow and nodata. Sample #1, 2018-06-01, S2A_MSIL1C_20180601T015651_N0206_R060_T52SFB_20180601T034853. Data CC BY 4.0.",
+      "reference": "Wieland et al. (2023), DLR S1S2-Water human-delineated water and manually provided validity masks; train-split sample, non-flood. CC BY 4.0.",
+      "limitations": "Same single image; pooled score dominated by first water-rich window. Per-window IoU 0.8900, 0.6517, 0.1119. Not an L2A accuracy test, held-out model evaluation, real change or flood determination.",
+      "cases": [
+        {
+          "title": "NDWI · pooled 3 windows",
+          "counts": {
+            "total": 786432,
+            "tp": 32175,
+            "tn": 735890,
+            "fp": 3483,
+            "fn": 1524,
+            "excluded": 13360
+          }
+        },
+        {
+          "title": "NDWI · window 1",
+          "counts": {
+            "total": 262144,
+            "tp": 31864,
+            "tn": 226342,
+            "fp": 3431,
+            "fn": 507,
+            "excluded": 0
+          }
+        },
+        {
+          "title": "NDWI · window 2",
+          "counts": {
+            "total": 262144,
+            "tp": 189,
+            "tn": 261854,
+            "fp": 44,
+            "fn": 57,
+            "excluded": 0
+          }
+        },
+        {
+          "title": "NDWI · window 3",
+          "counts": {
+            "total": 262144,
+            "tp": 122,
+            "tn": 247694,
+            "fp": 8,
+            "fn": 960,
+            "excluded": 13360
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "Publisher data DOI and license",
+          "url": "https://doi.org/10.5281/zenodo.11278238"
+        },
+        {
+          "label": "Original S1S2-Water paper",
+          "url": "https://doi.org/10.1109/JSTARS.2023.3333969"
+        },
+        {
+          "label": "Pinned public raster mirror",
+          "url": "https://huggingface.co/datasets/idomogalla/s1s2_water/tree/e0551de726bf2fdd12ba4b5c24b470f6bc42d824"
+        }
+      ]
+    },
+    {
+      "title": "Vegetation and water agreement · LandCoverNet Asia",
+      "reference": "Radiant Earth Foundation (2022), LandCoverNet Asia v1.0, CC BY 4.0. Human-consensus annual land-cover reference (RF-assisted), not independently field measured. Vegetation reference: woody, cultivated and semi-natural classes; water: permanent water.",
+      "method": "Preselected India chips 44QMG/00 (2018-01-24) and 43QBD/00 (2018-01-03), matching actual Collection 1 L2A COG B03/B04/B08/SCL, exact native 10m grids, reflectance = DN ×0.0001 −0.1, nearest 20m SCL alignment, SCL 4/5/6 and consensus ≥80. Fixed NDVI >0.3 / NDWI >0. No threshold tuning. Nonzero DN and nonnegative calibrated reflectance with positive denominator.",
+      "limitations": "Annual reference differs from a single-date spectral observation and was RF-assisted with the same optical imagery. Mixed chip evaluates agreement; all-water chip only measures sensitivity for water and has no reference vegetation positives. C1 reprocessing differences are not a constant offset from legacy chip data. This is not ground-truth physical change classification or general population accuracy.",
+      "cases": [
+        {
+          "title": "44QMG mixed · NDVI",
+          "counts": {
+            "total": 65536,
+            "tp": 31431,
+            "tn": 14604,
+            "fp": 1771,
+            "fn": 2077,
+            "excluded": 15653
+          }
+        },
+        {
+          "title": "44QMG mixed · NDWI",
+          "counts": {
+            "total": 65536,
+            "tp": 7674,
+            "tn": 33573,
+            "fp": 0,
+            "fn": 8636,
+            "excluded": 15653
+          }
+        },
+        {
+          "title": "43QBD all-water · NDWI",
+          "counts": {
+            "total": 65536,
+            "tp": 2138,
+            "tn": 0,
+            "fp": 0,
+            "fn": 63398,
+            "excluded": 0
+          }
+        },
+        {
+          "title": "43QBD all-water · NDVI",
+          "counts": {
+            "total": 65536,
+            "tp": 0,
+            "tn": 65536,
+            "fp": 0,
+            "fn": 0,
+            "excluded": 0
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": "LandCoverNet Asia DOI and dataset attribution",
+          "url": "https://doi.org/10.34911/rdnt.63fxe5"
+        },
+        {
+          "label": "LandCoverNet official dataset documentation",
+          "url": "https://data.source.coop/radiantearth/landcovernet/landcovernet_as/Documentation.pdf"
+        },
+        {
+          "label": "Actual C1 item 44QMG",
+          "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T44QMG_20180124T051817_L2A"
+        },
+        {
+          "label": "Actual C1 item 43QBD",
+          "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T43QBD_20180103T055214_L2A"
+        }
+      ]
+    }
+  ]
+}

@@ -489,3 +489,29 @@ html[data-preview-layout=true] main .board-search .board-dark{--scene-button-sur
 html[data-preview-layout=true] :is(.check,.provider,.bbox){background:var(--scene-palette-soft);border-color:var(--scene-palette-edge)}
 .palette-control{position:relative;z-index:3;display:inline-flex;align-items:center;gap:5px;min-width:0;padding:4px 6px;border:0;margin:2px auto 8px;vertical-align:middle}.palette-control legend{float:left;margin-right:7px;padding:0;font-size:13px;font-weight:650;color:var(--scene-palette-ink);line-height:30px}.palette-swatch{position:relative;cursor:pointer;display:flex;align-items:center;margin:0;border:2px solid transparent;border-radius:8px;padding:5px 6px;min-height:32px}.palette-swatch:has(input:checked){border-color:var(--scene-palette-ink);background:#ffffff7a}.palette-swatch:has(input:focus-visible){outline:2px solid var(--scene-palette-accent);outline-offset:3px}.palette-swatch input,.palette-name{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0;opacity:0}.palette-swatch span{display:flex;align-items:center;padding-left:4px}.palette-swatch i{display:block;width:17px;height:17px;margin-left:-4px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #0002;background:var(--one)}.palette-swatch i:nth-child(2){background:var(--two)}.palette-swatch i:nth-child(3){background:var(--three)}.palette-green{--one:#17291d;--two:#26b332;--three:#d6ffda}.palette-ember{--one:#4a260f;--two:#ff762e;--three:#ffb93e}.palette-coral{--one:#4b2630;--two:#ee7184;--three:#ffad9c}.palette-blue{--one:#162e53;--two:#3386ff;--three:#67cffb}.board-plan #selected-plan p{margin:6px 0}.board-plan #selected-plan a{font-weight:650}
 @media(max-width:440px){.palette-control{gap:3px;padding:3px}.palette-control legend{font-size:12px;margin-right:3px}.palette-swatch{padding:4px}.palette-swatch i{width:16px;height:16px}}
+/* Keep globe credit in the mast's normal flow: never beneath the observation board. */
+html[data-preview-layout=true] .board-mast>.globe-credit{
+ display:block!important;position:relative!important;inset:auto!important;width:auto!important;
+ max-width:100%;margin:16px auto 0!important;padding:0 8px;z-index:2!important;
+ text-align:center;font-size:12px!important;line-height:1.5;overflow-wrap:anywhere;
+ color:#53645e!important;pointer-events:none;
+}
+/* Progressive compact navigation: keyboard/no-JS links stay accessible. Desktop motion unchanged. */
+.mobile-menu-toggle{display:none!important}
+@media(max-width:900px){
+ html[data-preview-layout=true] .board-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0;max-width:100%;padding:7px 0}
+ html[data-preview-layout=true] .board-nav[data-mobile-menu-ready="true"] .mobile-menu-toggle{
+  display:inline-flex!important;align-items:center;gap:8px;margin:0;min-height:44px;padding:7px 14px;font-size:15px!important;
+  line-height:1.25;font-weight:700;border:1px solid var(--scene-palette-edge,#b6c3bd);border-radius:10px;
+  background:#fff;color:var(--scene-palette-ink,#17291d);box-shadow:none;white-space:nowrap
+ }
+ html[data-preview-layout=true] .board-nav[data-mobile-menu-ready="true"][data-mobile-menu-open="false"] .board-nav-links{display:none!important}
+ html[data-preview-layout=true] .board-nav .board-nav-links{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;flex-basis:100%;gap:6px;
+  min-width:0;padding:7px;border-radius:12px;position:relative
+ }
+ html[data-preview-layout=true] .board-nav .board-nav-links a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:7px 10px;font-size:15px;line-height:1.25;white-space:normal;text-align:center;min-width:0}
+ html[data-preview-layout=true] .board-nav .board-nav-links a[aria-current="location"]{color:#111!important;background:#eef3f1;border-radius:8px;font-weight:750}
+ html[data-preview-layout=true] .board-nav .scene-nav-pill,html[data-preview-layout=true] .board-nav .scene-nav-drop{display:none!important;animation:none!important}
+ html[data-preview-layout=true] .mobile-menu-toggle:focus-visible,html[data-preview-layout=true] .board-nav-links a:focus-visible{outline:3px solid var(--scene-palette-accent,#198547);outline-offset:2px}
+}
